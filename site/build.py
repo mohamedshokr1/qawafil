@@ -58,4 +58,7 @@ html = html.replace("%CSS%", css).replace("%CHIPS%", "\n    ".join(chips))
 html = html.replace("%DATA%", json.dumps(doc, ensure_ascii=False)).replace("%JS%", js)
 out = HERE / "index.html"
 out.write_text(html, encoding="utf-8")
-print("بُني", out, "|", len(html), "حرف |", doc["count"], "قافلة")
+dist = ROOT / "dist"
+dist.mkdir(exist_ok=True)
+(dist / "index.html").write_text(html, encoding="utf-8")
+print("بُني", out, "و", dist / "index.html", "|", len(html), "حرف |", doc["count"], "قافلة")
