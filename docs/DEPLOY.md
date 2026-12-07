@@ -18,6 +18,9 @@ wrangler pages deploy site --project-name qawafil
 wrangler deploy --config wrangler.site.toml
 ```
 
+(الإعداد جاهز في `wrangler.site.toml` + `deploy/static-worker.js`، والنتيجة
+`https://qawafil.<account>.workers.dev`.)
+
 ## 2) البوت على Cloudflare Workers
 
 ```bash
