@@ -1,0 +1,8 @@
+name = "qawafil-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# الأسرار تُضاف بالأمر:
+#   npx wrangler secret put WHATSAPP_TOKEN
+#   npx wrangler secret put PHONE_NUMBER_ID
+#   npx wrangler secret put VERIFY_TOKEN

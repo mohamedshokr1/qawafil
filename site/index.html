@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قوافل — تقويم القوافل الطبية المجانية في مصر</title>
+<meta name="description" content="تقويم القوافل الطبية المجانية في محافظات مصر، مرتب بالمحافظة والتاريخ، وكل قافلة معاها مصدرها من الأخبار المحلية.">
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1b1f1d; --muted:#6c736e; --line:#e6e2db;
+  --accent:#2d6a5a; --accent-soft:#eef4f1; --warn:#8a5a12; --warn-soft:#fbf3e4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+  line-height:1.75; font-size:16px;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{padding:44px 0 18px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px;font-weight:600;letter-spacing:0}
+.sub{color:var(--muted);margin:0;font-size:16px}
+.meta{color:var(--muted);font-size:13px;margin-top:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}
+input[type=search]{
+  flex:1 1 260px;min-width:200px;padding:11px 14px;font:inherit;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:8px;outline:none;
+}
+input[type=search]:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.chip{
+  font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);
+}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+h2.gov{font-size:20px;font-weight:600;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2.gov span{color:var(--muted);font-size:14px;font-weight:400}
+.card{
+  display:flex;gap:18px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px;
+}
+.card.past{opacity:.62}
+.date{flex:0 0 92px;text-align:center;border-left:1px solid var(--line);padding-left:16px}
+.date .d{display:block;font-size:18px;font-weight:600;white-space:nowrap;unicode-bidi:isolate}
+.date .m{display:block;font-size:13px;color:var(--muted)}
+.body{flex:1 1 auto;min-width:0;text-align:right}
+.body h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.place{color:var(--muted);font-size:14px;margin:0 0 8px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0}
+.tags li{font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:2px 8px}
+.src{font-size:13px;color:var(--muted);margin:0}
+.src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+.src a:hover{border-bottom-color:var(--accent)}
+.badge{flex:0 0 auto;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.today{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.badge.unconfirmed{color:var(--warn);border-color:#ecd9b6;background:var(--warn-soft)}
+.empty{color:var(--muted);font-size:14px;padding:10px 2px 22px}
+.none{color:var(--muted);padding:30px 0 60px}
+footer.site{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 40px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.who{font-weight:600;font-size:15px}
+.gh{color:var(--accent);text-decoration:none;font-size:14px;direction:ltr}
+.rights{color:var(--muted);font-size:12.5px;margin:10px 0 0;text-align:center}
+@media (max-width:520px){
+  .card{flex-direction:column;gap:10px;align-items:stretch}
+  .body{text-align:right}
+  .badge{align-self:flex-start}
+  .date{flex:none;text-align:right;border-left:0;padding-left:0;display:flex;gap:8px;align-items:baseline}
+  .date .d{font-size:16px}
+  h1{font-size:28px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1>قوافل</h1>
+    <p class="sub">تقويم القوافل الطبية المجانية في مصر</p>
+    <p class="meta">المواعيد مأخوذة من إعلانات مديريات الصحة في الجرايد المحلية. كل قافلة معاها لينك الخبر، والموعد اللي مش مؤكد مكتوب عليه «غير مؤكد». آخر تحديث للبيانات: <span id="stamp">—</span>.</p>
+  </header>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="ابحث بالمحافظة أو المركز أو القرية" aria-label="بحث">
+    <span class="meta" id="count"></span>
+  </div>
+  <div class="chips"><button class="chip" data-gov="الكل" aria-pressed="true">الكل</button>
+    <button class="chip" data-gov="الإسماعيلية" aria-pressed="false">الإسماعيلية</button>
+    <button class="chip" data-gov="البحيرة" aria-pressed="false">البحيرة</button>
+    <button class="chip" data-gov="الشرقية" aria-pressed="false">الشرقية</button>
+    <button class="chip" data-gov="الدقهلية" aria-pressed="false">الدقهلية</button></div>
+
+  <main id="list"></main>
+
+  <footer class="site">
+    <div class="foot-inner">
+      <span class="who">Mohamed Shokr</span>
+      <a class="gh" href="https://github.com/mohamedshokr1">github.com/mohamedshokr1</a>
+    </div>
+    <p class="rights" dir="ltr">© 2026 Mohamed Shokr. All rights reserved.</p>
+  </footer>
+</div>
+<script id="convoy-data" type="application/json">{"generated_at": "2026-12-08", "count": 14, "governorates": ["الإسماعيلية", "البحيرة", "الدقهلية", "الشرقية"], "convoys": [{"governorate": "الدقهلية", "markaz": "ميت غمر", "village": "كفر المحمدية", "facility": null, "date_from": "2026-11-30", "date_to": "2026-12-01", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الجراحة", "الأسنان", "النساء", "تنظيم الأسرة", "الجلدية", "العظام", "الرمد"], "place_from_context": true, "specialties_note": null, "place_note": "المكان مذكور في جملة سابقة للتاريخ", "services": ["الأشعة", "معمل", "الطفيليات"], "sources": [{"name": "خلف الحدث", "url": "https://www.khalfelhadth.com/167197", "published_at": "2026-12-01"}], "status": "past", "id": "dakahlia-2026-11-30-ميت-غمر"}, {"governorate": "الشرقية", "markaz": "العاشر من رمضان", "village": null, "facility": "مركز طبي الحي العاشر غرب", "date_from": "2026-12-03", "date_to": "2026-12-04", "date_status": "confirmed", "specialties": ["النساء والتوليد", "تنظيم الأسرة", "الأطفال", "الرمد", "الأسنان", "الباطنة", "الأنف والأذن والحنجرة", "العظام", "الجراحة", "الجلدية"], "place_from_context": false, "specialties_note": null, "place_note": null, "services": ["الأشعة", "التحاليل"], "sources": [{"name": "خلف الحدث", "url": "https://www.khalfelhadth.com/167372", "published_at": "2026-12-02"}], "status": "past", "id": "sharqia-2026-12-03-العاشر-من-رمضان"}, {"governorate": "الإسماعيلية", "markaz": "أبو صوير", "village": null, "facility": null, "date_from": "2026-12-05", "date_to": "2026-12-06", "date_status": "confirmed", "specialties": [], "place_from_context": false, "specialties_note": "غير مذكورة في الخبر", "place_note": null, "services": ["التحاليل", "الأشعة"], "sources": [{"name": "اليوم السابع", "url": "https://www.youm7.com/story/2026/12/3/5-%D9%82%D9%88%D8%A7%D9%81%D9%84-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D8%AC%D9%88%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84/7642241", "published_at": "2026-12-03"}, {"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056763", "published_at": "2026-12-03"}], "status": "past", "id": "ismailia-2026-12-05-ابو-صوير"}, {"governorate": "البحيرة", "markaz": "ابو حمص", "village": "بلقطر الغربية", "facility": null, "date_from": "2026-12-06", "date_to": "2026-12-07", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الرمد", "الجراحة", "العظام", "النساء والتوليد", "الجلدية", "الأسنان", "تنظيم الأسرة"], "place_from_context": false, "specialties_note": null, "place_note": null, "services": ["التحاليل", "الأشعة", "معمل", "الطفيليات", "السونار", "التثقيف الصحي", "صيدلية"], "sources": [{"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056342", "published_at": "2026-12-03"}], "status": "past", "id": "beheira-2026-12-06-ابو-حمص"}, {"governorate": "الإسماعيلية", "markaz": "الإسماعيلية", "village": null, "facility": null, "date_from": "2026-12-07", "date_to": "2026-12-08", "date_status": "confirmed", "specialties": [], "place_from_context": false, "specialties_note": "غير مذكورة في الخبر", "place_note": null, "services": ["التحاليل", "الأشعة"], "sources": [{"name": "اليوم السابع", "url": "https://www.youm7.com/story/2026/12/3/5-%D9%82%D9%88%D8%A7%D9%81%D9%84-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D8%AC%D9%88%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84/7642241", "published_at": "2026-12-03"}, {"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056763", "published_at": "2026-12-03"}], "status": "today", "id": "ismailia-2026-12-07-الاسماعيليه"}, {"governorate": "البحيرة", "markaz": "كفر الدوار", "village": "زهرة", "facility": null, "date_from": "2026-12-08", "date_to": "2026-12-09", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الرمد", "الجراحة", "العظام", "النساء والتوليد", "الجلدية", "الأسنان", "تنظيم الأسرة"], "place_from_context": false, "specialties_note": null, "place_note": null, "services": ["التحاليل", "الأشعة", "معمل", "الطفيليات", "السونار", "التثقيف الصحي", "صيدلية"], "sources": [{"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056342", "published_at": "2026-12-03"}], "status": "today", "id": "beheira-2026-12-08-كفر-الدوار"}, {"governorate": "البحيرة", "markaz": "زاوية فريج", "village": null, "facility": null, "date_from": "2026-12-13", "date_to": "2026-12-14", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الرمد", "الجراحة", "العظام", "النساء والتوليد", "الجلدية", "الأسنان", "تنظيم الأسرة"], "place_from_context": false, "specialties_note": null, "place_note": "اسم القرية غير واضح في الخبر", "services": ["التحاليل", "الأشعة", "معمل", "الطفيليات", "السونار", "التثقيف الصحي", "صيدلية"], "sources": [{"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056342", "published_at": "2026-12-03"}], "status": "upcoming", "id": "beheira-2026-12-13-زاويه-فريج"}, {"governorate": "الإسماعيلية", "markaz": "التل الكبير", "village": null, "facility": null, "date_from": "2026-12-14", "date_to": "2026-12-15", "date_status": "confirmed", "specialties": [], "place_from_context": false, "specialties_note": "غير مذكورة في الخبر", "place_note": null, "services": ["التحاليل", "الأشعة"], "sources": [{"name": "اليوم السابع", "url": "https://www.youm7.com/story/2026/12/3/5-%D9%82%D9%88%D8%A7%D9%81%D9%84-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D8%AC%D9%88%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84/7642241", "published_at": "2026-12-03"}, {"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056763", "published_at": "2026-12-03"}], "status": "upcoming", "id": "ismailia-2026-12-14-التل-الكبير"}, {"governorate": "البحيرة", "markaz": "ايتاى البارود", "village": "ششت الانعام", "facility": null, "date_from": "2026-12-15", "date_to": "2026-12-16", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الرمد", "الجراحة", "العظام", "النساء والتوليد", "الجلدية", "الأسنان", "تنظيم الأسرة"], "place_from_context": false, "specialties_note": null, "place_note": null, "services": ["التحاليل", "الأشعة", "معمل", "الطفيليات", "السونار", "التثقيف الصحي", "صيدلية"], "sources": [{"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056342", "published_at": "2026-12-03"}], "status": "upcoming", "id": "beheira-2026-12-15-ايتاي-البارود"}, {"governorate": "البحيرة", "markaz": "شبراخيت", "village": "كنيسة اورين", "facility": null, "date_from": "2026-12-20", "date_to": "2026-12-21", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الرمد", "الجراحة", "العظام", "النساء والتوليد", "الجلدية", "الأسنان", "تنظيم الأسرة"], "place_from_context": false, "specialties_note": null, "place_note": null, "services": ["التحاليل", "الأشعة", "معمل", "الطفيليات", "السونار", "التثقيف الصحي", "صيدلية"], "sources": [{"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056342", "published_at": "2026-12-03"}], "status": "upcoming", "id": "beheira-2026-12-20-شبراخيت"}, {"governorate": "الإسماعيلية", "markaz": "القصاصين", "village": null, "facility": null, "date_from": "2026-12-21", "date_to": "2026-12-22", "date_status": "confirmed", "specialties": [], "place_from_context": false, "specialties_note": "غير مذكورة في الخبر", "place_note": null, "services": ["التحاليل", "الأشعة"], "sources": [{"name": "اليوم السابع", "url": "https://www.youm7.com/story/2026/12/3/5-%D9%82%D9%88%D8%A7%D9%81%D9%84-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D8%AC%D9%88%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84/7642241", "published_at": "2026-12-03"}, {"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056763", "published_at": "2026-12-03"}], "status": "upcoming", "id": "ismailia-2026-12-21-القصاصين"}, {"governorate": "البحيرة", "markaz": "دمنهور", "village": "دربك", "facility": null, "date_from": "2026-12-22", "date_to": "2026-12-23", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الرمد", "الجراحة", "العظام", "النساء والتوليد", "الجلدية", "الأسنان", "تنظيم الأسرة"], "place_from_context": false, "specialties_note": null, "place_note": null, "services": ["التحاليل", "الأشعة", "معمل", "الطفيليات", "السونار", "التثقيف الصحي", "صيدلية"], "sources": [{"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056342", "published_at": "2026-12-03"}], "status": "upcoming", "id": "beheira-2026-12-22-دمنهور"}, {"governorate": "الإسماعيلية", "markaz": "فايد", "village": null, "facility": null, "date_from": "2026-12-28", "date_to": "2026-12-29", "date_status": "confirmed", "specialties": [], "place_from_context": false, "specialties_note": "غير مذكورة في الخبر", "place_note": null, "services": ["التحاليل", "الأشعة"], "sources": [{"name": "اليوم السابع", "url": "https://www.youm7.com/story/2026/12/3/5-%D9%82%D9%88%D8%A7%D9%81%D9%84-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D8%AC%D9%88%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84/7642241", "published_at": "2026-12-03"}, {"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056763", "published_at": "2026-12-03"}], "status": "upcoming", "id": "ismailia-2026-12-28-فايد"}, {"governorate": "البحيرة", "markaz": "دمنهور", "village": "الشروق", "facility": null, "date_from": "2026-12-28", "date_to": "2026-12-29", "date_status": "confirmed", "specialties": ["الباطنة", "الأطفال", "الرمد", "الجراحة", "العظام", "النساء والتوليد", "الجلدية", "الأسنان", "تنظيم الأسرة"], "place_from_context": false, "specialties_note": null, "place_note": null, "services": ["التحاليل", "الأشعة", "معمل", "الطفيليات", "السونار", "التثقيف الصحي", "صيدلية"], "sources": [{"name": "الجمهورية أونلاين", "url": "https://www.gomhuriaonline.com/5056342", "published_at": "2026-12-03"}], "status": "upcoming", "id": "beheira-2026-12-28-دمنهور"}]}</script>
+<script>
+(function () {
+  var raw = document.getElementById('convoy-data').textContent;
+  var doc = JSON.parse(raw);
+  var ORDER = ['الإسماعيلية', 'البحيرة', 'الشرقية', 'الدقهلية'];
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var state = { q: '', gov: 'الكل' };
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function statusOf(c) {
+    if (!c.date_from) return 'unconfirmed';
+    var t = todayISO();
+    if (c.date_to < t) return 'past';
+    if (c.date_from <= t && t <= c.date_to) return 'today';
+    return 'upcoming';
+  }
+  function fmtDate(c) {
+    if (!c.date_from) return { d: 'غير مؤكد', m: '' };
+    var a = new Date(c.date_from + 'T00:00:00'), b = new Date(c.date_to + 'T00:00:00');
+    if (a.getMonth() !== b.getMonth()) {
+      return { d: a.getDate() + ' ' + MONTHS[a.getMonth()], m: '– ' + b.getDate() + ' ' + MONTHS[b.getMonth()] };
+    }
+    var d = a.getDate() === b.getDate() ? String(a.getDate()) : a.getDate() + '–' + b.getDate();
+    return { d: d, m: MONTHS[a.getMonth()] };
+  }
+  function fmtShort(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00:00');
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function titleOf(c) {
+    if (c.village) return 'قرية ' + c.village;
+    if (c.facility) return c.facility;
+    if (c.markaz) return 'مركز ' + c.markaz;
+    return c.governorate;
+  }
+  function placeLine(c) {
+    var title = titleOf(c), bits = [c.governorate];
+    if (c.markaz && title.indexOf(c.markaz) === -1) bits.push('مركز ' + c.markaz);
+    if (c.facility && title.indexOf(c.facility) === -1) bits.push(c.facility);
+    return bits.join(' · ');
+  }
+  function match(c) {
+    if (state.gov !== 'الكل' && c.governorate !== state.gov) return false;
+    if (!state.q) return true;
+    var hay = [c.governorate, c.markaz, c.village, c.facility, (c.specialties || []).join(' ')].join(' ');
+    return hay.indexOf(state.q) !== -1;
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function card(c) {
+    var st = statusOf(c);
+    var box = el('article', 'card' + (st === 'past' ? ' past' : ''));
+    var fd = fmtDate(c);
+    var date = el('div', 'date');
+    var dspan = el('span', 'd', fd.d);
+    if (/[0-9]/.test(fd.d)) dspan.setAttribute('dir', 'ltr');
+    date.appendChild(dspan);
+    if (fd.m) date.appendChild(el('span', 'm', fd.m));
+    box.appendChild(date);
+
+    var body = el('div', 'body');
+    body.appendChild(el('h3', null, titleOf(c)));
+    body.appendChild(el('p', 'place', placeLine(c) + (c.place_note ? ' · ' + c.place_note : '')));
+
+    if (c.specialties && c.specialties.length) {
+      var ul = el('ul', 'tags');
+      c.specialties.forEach(function (s) { ul.appendChild(el('li', null, s)); });
+      body.appendChild(ul);
+    } else {
+      body.appendChild(el('p', 'place', 'التخصصات غير مذكورة في الخبر'));
+    }
+
+    var src = el('p', 'src');
+    src.appendChild(document.createTextNode('المصدر: '));
+    var a = el('a', null, c.sources[0].name || 'الخبر');
+    a.href = c.sources[0].url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    src.appendChild(a);
+    if (c.sources.length > 1) {
+      c.sources.slice(1).forEach(function (s, i) {
+        src.appendChild(document.createTextNode(i === c.sources.length - 2 ? ' و' : '، '));
+        var a2 = el('a', null, s.name || 'مصدر');
+        a2.href = s.url; a2.target = '_blank'; a2.rel = 'noopener';
+        src.appendChild(a2);
+      });
+    }
+    src.appendChild(document.createTextNode(' · ' + fmtShort(c.sources[0].published_at)));
+    body.appendChild(src);
+    box.appendChild(body);
+
+    var labels = { today: 'جارٍ اليوم', upcoming: 'قادم', past: 'انتهت', unconfirmed: 'غير مؤكد' };
+    box.appendChild(el('span', 'badge ' + st, labels[st]));
+    return box;
+  }
+  function render() {
+    var host = document.getElementById('list');
+    host.textContent = '';
+    var govs = ORDER.filter(function (g) { return doc.convoys.some(function (c) { return c.governorate === g; }); });
+    doc.convoys.forEach(function (c) { if (govs.indexOf(c.governorate) === -1) govs.push(c.governorate); });
+    var shown = 0;
+    govs.forEach(function (g) {
+      var items = doc.convoys.filter(function (c) { return c.governorate === g && match(c); })
+        .sort(function (a, b) { return (a.date_from || '9999') < (b.date_from || '9999') ? -1 : 1; });
+      if (!items.length) return;
+      shown += items.length;
+      var h = el('h2', 'gov', g);
+      var n = el('span', null, ' — ' + items.length + (items.length === 1 ? ' قافلة' : ' قافلة'));
+      h.appendChild(n);
+      host.appendChild(h);
+      items.forEach(function (c) { host.appendChild(card(c)); });
+    });
+    if (!shown) {
+      var p = el('p', 'none', state.q ? 'مفيش نتائج للبحث ده.' : 'مفيش قوافل معلنة للمحافظة دي.');
+      host.appendChild(p);
+    }
+    document.getElementById('count').textContent = shown + ' قافلة معروضة';
+  }
+
+  document.querySelectorAll('.chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      state.gov = btn.dataset.gov;
+      render();
+    });
+  });
+  var input = document.getElementById('q');
+  input.addEventListener('input', function () { state.q = input.value.trim(); render(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; state.q = ''; render(); } });
+  document.getElementById('stamp').textContent = fmtShort(doc.generated_at);
+  render();
+})();
+
+</script>
+</body>
+</html>

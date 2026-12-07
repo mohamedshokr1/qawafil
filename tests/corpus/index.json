@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ismailia_youm7",
+    "file": "ismailia_youm7.txt",
+    "url": "https://www.youm7.com/story/2026/12/3/5-%D9%82%D9%88%D8%A7%D9%81%D9%84-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D8%AC%D9%88%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84/7642241",
+    "source": "اليوم السابع",
+    "published_at": "2026-12-03",
+    "governorate_hint": "الإسماعيلية"
+  },
+  {
+    "id": "ismailia_gomhuria",
+    "file": "ismailia_gomhuria.txt",
+    "url": "https://www.gomhuriaonline.com/5056763",
+    "source": "الجمهورية أونلاين",
+    "published_at": "2026-12-03",
+    "governorate_hint": "الإسماعيلية"
+  },
+  {
+    "id": "beheira_gomhuria",
+    "file": "beheira_gomhuria.txt",
+    "url": "https://www.gomhuriaonline.com/5056342",
+    "source": "الجمهورية أونلاين",
+    "published_at": "2026-12-03",
+    "governorate_hint": "البحيرة"
+  },
+  {
+    "id": "sharqia_khalf",
+    "file": "sharqia_khalf.txt",
+    "url": "https://www.khalfelhadth.com/167372",
+    "source": "خلف الحدث",
+    "published_at": "2026-12-02",
+    "governorate_hint": "الشرقية"
+  },
+  {
+    "id": "sharqia_vetogate",
+    "file": "sharqia_vetogate.txt",
+    "url": "https://www.vetogate.com/5782974",
+    "source": "فيتو",
+    "published_at": "2026-12-02",
+    "governorate_hint": "الشرقية"
+  },
+  {
+    "id": "dakahlia_youm7",
+    "file": "dakahlia_youm7.txt",
+    "url": "https://www.youm7.com/story/2026/12/3/17-%D8%A3%D9%84%D9%81-%D8%AE%D8%AF%D9%85%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%86-%D9%81%D9%8A-%D9%82%D8%B1%D9%89-%D8%A7%D9%84%D8%AF%D9%82%D9%87%D9%84%D9%8A%D8%A9-5-%D9%82%D9%88%D8%A7%D9%81%D9%84/7639926",
+    "source": "اليوم السابع",
+    "published_at": "2026-12-03",
+    "governorate_hint": "الدقهلية"
+  },
+  {
+    "id": "dakahlia_khalf",
+    "file": "dakahlia_khalf.txt",
+    "url": "https://www.khalfelhadth.com/167197",
+    "source": "خلف الحدث",
+    "published_at": "2026-12-01",
+    "governorate_hint": "الدقهلية"
+  },
+  {
+    "id": "dakahlia_ayadiya",
+    "file": "dakahlia_ayadiya.txt",
+    "url": "https://www.youm7.com/story/2026/12/6/%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D9%85%D8%B1%D8%B6%D9%89-%D8%A7%D9%84%D9%83%D8%A8%D8%AF-%D8%AA%D9%86%D8%B8%D9%85-%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D9%82%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D9%8A%D8%A9/7644814",
+    "source": "اليوم السابع",
+    "published_at": "2026-12-06",
+    "governorate_hint": "الدقهلية"
+  }
+]
