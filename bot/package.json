@@ -1,0 +1,11 @@
+{
+  "name": "qawafil-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test_reply.mjs",
+    "data": "node build_data.mjs",
+    "deploy": "npx wrangler deploy"
+  }
+}
