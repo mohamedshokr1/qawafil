@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://qawafil-demo.pages.dev/"><img src="docs/desktop.png" alt="Qawafil on desktop" width="640"></a>
+  <a href="https://qawafil-demo.pages.dev/"><img src="docs/desktop.jpg" alt="Qawafil on desktop" width="640"></a>
   &nbsp;&nbsp;
   <a href="https://qawafil-demo.pages.dev/"><img src="docs/mobile.png" alt="Qawafil on mobile" width="188"></a>
 </p>
