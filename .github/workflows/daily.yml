@@ -51,12 +51,17 @@ jobs:
         if: steps.gate.outputs.run == '1'
         run: python3 site/build.py
 
+      - name: تحديث بيانات البوت من نفس الملف
+        if: steps.gate.outputs.run == '1'
+        run: cd bot && node build_data.mjs
+
       - name: حفظ التغييرات في الريبو
         if: steps.gate.outputs.run == '1'
         run: |
           git config user.name "qawafil-bot"
           git config user.email "qawafil-bot@users.noreply.github.com"
-          git add data dist
+          # نصوص الأخبار (data/articles.json) مش بتتحفظ في الريبو
+          git add data/convoys.json data/review dist bot/data.mjs
           if git diff --cached --quiet; then
             echo "مفيش تغيير في البيانات النهاردة"
           else

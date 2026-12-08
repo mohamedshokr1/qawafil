@@ -41,6 +41,7 @@ cd bot
 npx wrangler secret put WHATSAPP_TOKEN      # توكن Meta
 npx wrangler secret put PHONE_NUMBER_ID     # رقم واتساب الأعمال
 npx wrangler secret put VERIFY_TOKEN        # أي كلمة سر تختارها
+npx wrangler secret put WHATSAPP_APP_SECRET # App Secret من لوحة تطبيق Meta
 npx wrangler deploy
 ```
 
@@ -49,6 +50,10 @@ npx wrangler deploy
 1. أنشئ تطبيق WhatsApp Business وأضف رقم.
 2. Callback URL: `https://qawafil-bot.<account>.workers.dev/webhook`
 3. Verify token: نفس `VERIFY_TOKEN`.
+
+**مهم:** الـ webhook بيتحقق من توقيع `X-Hub-Signature-256` بـ`WHATSAPP_APP_SECRET`.
+لو السر مش متظبط في الـ Worker، كل رسالة جاية بترجع 403 ومفيش رد — ده مقصود،
+عشان محدش يقدر يبعت للـ webhook رسائل مزيّفة.
 4. اشترك في حقل `messages`.
 
 ## 4) ملاحظات

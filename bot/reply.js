@@ -1,7 +1,27 @@
 // منطق الرد: يستقبل نص الرسالة والبيانات ويرجع الرد النصي.
 // مستقل عن أي خدمة إرسال، عشان يتختبر ويتنشر على أي منصة.
 
-export const GOVERNORATES = ['الإسماعيلية', 'البحيرة', 'الشرقية', 'الدقهلية'];
+// المحافظات بتتقرا من البيانات نفسها، مش قايمة مكتوبة بالإيد: أي محافظة فيها
+// قوافل منشورة بتظهر، واللي ملهاش قوافل مبتظهرش. لو الداتا زادت محافظات،
+// البوت بيلحقها لوحده من غير تعديل كود.
+export function governoratesOf(doc) {
+  const set = new Set((doc && doc.convoys ? doc.convoys : []).map((c) => c.governorate).filter(Boolean));
+  return [...set].sort();
+}
+
+// «النهاردة» بتوقيت القاهرة، مش UTC: UTC متأخر/متقدم عن القاهرة ساعتين،
+// فقافلة النهاردة كانت بتتحسب فاتت أو جاية غلط.
+export const TZ = 'Africa/Cairo';
+
+export function cairoIso(d = new Date()) {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(d);
+  } catch (e) {
+    return d.toISOString().slice(0, 10);
+  }
+}
 
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
   'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -21,14 +41,12 @@ export function norm(s) {
     .replace(/\s+/g, ' ').trim();
 }
 
-function detect(text) {
+function detect(text, govs) {
   const t = norm(text);
   for (const [k, v] of Object.entries(ALIASES)) if (t.includes(norm(k))) return v;
-  for (const g of GOVERNORATES) if (t.includes(norm(g))) return g;
+  for (const g of govs) if (t.includes(norm(g))) return g;
   return null;
 }
-
-function iso(d) { return d.toISOString().slice(0, 10); }
 
 function fmtDate(c) {
   if (!c.date_from) return 'موعد غير مؤكد';
@@ -57,7 +75,7 @@ function countWord(n) {
 }
 
 export function nearest(convoys, gov, today = new Date(), limit = 3) {
-  const t = iso(today);
+  const t = cairoIso(today);
   return convoys
     .filter((c) => (!gov || c.governorate === gov) && (!c.date_to || c.date_to >= t))
     .sort((a, b) => ((a.date_from || '9999') < (b.date_from || '9999') ? -1 : 1))
@@ -92,10 +110,11 @@ export function formatList(gov, list, last = null) {
 }
 
 export function reply(text, doc, today = new Date()) {
-  const gov = detect(text);
+  const govs = governoratesOf(doc);
+  const gov = detect(text, govs);
   const t = norm(text);
   if (!gov && /كل|جميع|المحافظات/.test(t) && !/قافلة|قوافل/.test(t)) {
-    const counts = GOVERNORATES.map((g) => {
+    const counts = govs.map((g) => {
       const n = nearest(doc.convoys, g, today, 99).length;
       return `• ${g}: ${n ? countWord(n) + ' قادمة' : 'لا توجد مواعيد معلنة'}`;
     });
@@ -105,12 +124,12 @@ export function reply(text, doc, today = new Date()) {
     return [
       'أرسل اسم محافظتك وسأرد عليك بأقرب القوافل.',
       '',
-      `المحافظات المتاحة الآن: ${GOVERNORATES.join('، ')}.`,
+      `المحافظات المتاحة الآن: ${govs.join('، ')}.`,
       'مثال: الإسماعيلية',
     ].join('\n');
   }
   const past = doc.convoys
-    .filter((c) => c.governorate === gov && c.date_to && c.date_to < iso(today))
+    .filter((c) => c.governorate === gov && c.date_to && c.date_to < cairoIso(today))
     .sort((a, b) => (a.date_to < b.date_to ? 1 : -1));
   return formatList(gov, nearest(doc.convoys, gov, today), past[0] || null);
 }

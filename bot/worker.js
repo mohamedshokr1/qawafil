@@ -1,5 +1,5 @@
 // Cloudflare Worker: استقبال رسائل واتساب (Meta Cloud API) والرد بأقرب القوافل.
-// المتغيرات المطلوبة: WHATSAPP_TOKEN, PHONE_NUMBER_ID, VERIFY_TOKEN
+// المتغيرات المطلوبة: WHATSAPP_TOKEN, PHONE_NUMBER_ID, VERIFY_TOKEN, WHATSAPP_APP_SECRET
 
 import { reply } from './reply.js';
 import DATA from './data.mjs';
@@ -25,9 +25,19 @@ export default {
     }
 
     if (request.method === 'POST' && url.pathname === '/webhook') {
+      // ميتا بتبعت توقيع HMAC على البودي الخام في X-Hub-Signature-256. من غير
+      // التحقق ده، أي حد يعرف لينك الـ webhook يقدر يبعت رسائل «من عند ميتا»
+      // ويخلي البوت يرد على أرقام مش بتاعته. التحقق الأول، وبعدين نقرا الرسائل.
+      const raw = await request.text();
+      const sigOk = await verifySignature(raw, request.headers.get('x-hub-signature-256'),
+                                          env.WHATSAPP_APP_SECRET);
+      if (!sigOk) {
+        console.error('webhook: توقيع غلط أو السر مش متظبط — الطلب اترفض');
+        return new Response('forbidden', { status: 403 });
+      }
       let body;
       try {
-        body = await request.json();
+        body = JSON.parse(raw);
       } catch (e) {
         return new Response('bad json', { status: 400 });
       }
@@ -44,6 +54,23 @@ export default {
     return new Response('not found', { status: 404 });
   },
 };
+
+// HMAC-SHA256 على البودي الخام بمفتاح سر التطبيق، ومقارنة بوقت ثابت.
+async function verifySignature(raw, header, secret) {
+  if (!secret || !header) return false;   // مفيش سر = مفيش قبول، مش تجاوز
+  const given = String(header).trim().toLowerCase();
+  if (!given.startsWith('sha256=')) return false;
+  const expected = given.slice('sha256='.length);
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, enc.encode(raw));
+  const hex = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (hex.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ expected.charCodeAt(i);
+  return diff === 0;
+}
 
 function json(obj) {
   return new Response(JSON.stringify(obj), { headers: { 'content-type': 'application/json; charset=utf-8' } });

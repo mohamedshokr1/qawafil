@@ -6,3 +6,4 @@ compatibility_date = "2026-12-01"
 #   npx wrangler secret put WHATSAPP_TOKEN
 #   npx wrangler secret put PHONE_NUMBER_ID
 #   npx wrangler secret put VERIFY_TOKEN
+#   npx wrangler secret put WHATSAPP_APP_SECRET   # لازم للتحقق من توقيع ميتا
