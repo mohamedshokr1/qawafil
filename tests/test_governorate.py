@@ -77,5 +77,45 @@ class GovernorateFromClauseTests(unittest.TestCase):
         self.assertEqual({c["governorate"] for c in got}, {"الإسماعيلية"})
 
 
+class TitleAndDateTests(unittest.TestCase):
+    """العنوان بيقول مكان، والمكان الحقيقي في النص + تاريخ النشر مش تاريخ القافلة."""
+
+    def test_title_place_never_beats_the_date_clause(self):
+        text = ("تنطلق قافلة طبية مجانية بقرية زهرة التابعة لمركز كفر الدوار بالبحيرة "
+                "يومي 13 و14 ديسمبر 2026، لتقديم خدمات الكشف والعلاج.")
+        got = extract(article(text, title="قافلة طبية مجانية بالإسكندرية",
+                              hint="الإسكندرية"))
+        self.assertTrue(got)
+        self.assertEqual({c["governorate"] for c in got}, {"البحيرة"}, got)
+        self.assertEqual({c["date_from"] for c in got}, {"2026-12-13"}, got)
+
+    def test_publish_dateline_is_not_the_event_date(self):
+        text = ("الثلاثاء، 08 ديسمبر 2026 04:31 م "
+                "تنطلق قافلة طبية بقرية زهرة بمركز كفر الدوار بالبحيرة "
+                "يومي 8 و9 ديسمبر الجاري.")
+        got = extract(article(text, title="قافلة طبية بالبحيرة",
+                              hint="البحيرة"))
+        self.assertTrue(got, got)
+        self.assertEqual({(c["date_from"], c["date_to"]) for c in got},
+                         {("2026-12-08", "2026-12-09")}, got)
+
+    def test_results_article_yields_no_convoy(self):
+        """خبر «الكشف على 1254 مواطنًا» قافلة خلصت، مش موعد جاي."""
+        text = ("الثلاثاء 8 ديسمبر 2026 "
+                "نظمت جامعة قناة السويس قافلة طبية بقرية سرابيوم بالإسماعيلية، "
+                "وشملت تخصصات الأطفال والباطنة، ونجحت في توقيع الكشف على 1254 مواطنًا، "
+                "واستقبلت الحالات.")
+        self.assertEqual(extract(article(text, title="قافلة طبية بقرية سرابيوم",
+                                         hint="الإسماعيلية")), [])
+
+    def test_results_article_is_reviewed(self):
+        review = []
+        text = ("نظمت مديرية الصحة قافلة طبية بالبحيرة، وقدمت خدماتها لـ1200 مواطن، "
+                "وشملت الكشف على الأطفال.")
+        extract(article(text, title="قافلة طبية بالبحيرة"), review)
+        self.assertTrue(review)
+        self.assertTrue(any(r["reason"].startswith("results_article") for r in review))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -24,6 +24,11 @@ DATELINE_RE = re.compile(
     WD + r"[،,]?\s*[0-9]{1,2}\s*(?:/|\s)\s*(?:%s|\d{1,2})\s*/?\s*[0-9]{4}\s*(?:-)?\s*[0-9]{1,2}:[0-9]{2}\s*[صم]?" % MONTH_RE
 )
 DATELINE2_RE = re.compile(r"[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}\s*(?:-)?\s*[0-9]{1,2}:[0-9]{2}\s*[صم]?")
+# «الإثنين، 07 ديسمبر 2026 04:31 م» — ده وقت نشر الخبر، ولو اتقرا موعد يبقى
+# تاريخ القافلة غلط. أي تاريخ وراه ساعة يعتبر سطر نشر ويتشال.
+DATELINE3_RE = re.compile(
+    r"(?:%s)?[،,]?\s*[0-9]{1,2}\s*(?:%s)\s*20[0-9]{2}\s*(?:-|–)?\s*[0-9]{1,2}:[0-9]{2}\s*[صم]?"
+    % (WD, MONTH_RE))
 
 AR_WORD = r"[\u0621-\u064A]+"
 STOP_MARKAZ = ["التابعة", "التابع", "بمركز", "بمحافظة", "بقرية", "مركز", "قرية", "في", "على",
@@ -54,6 +59,26 @@ NOISE = ["اقرأ أيضا", "اقرأ أيضًا", "أخبار ذات صلة",
          "الأكثر قراءة الآن", "اقرأ المزيد"]
 
 
+# خبر «نتيجة» بيحكي عن قافلة خلصت (نظمت/قدمت/الكشف على 1254 مواطن). تاريخ
+# النشر بتاعه مش موعد القافلة، فالسجل بيتشال بدل ما يتحول لموعد غلط.
+RESULT_MARKERS = ["نظمت", "نظم", "قدمت", "شهدت", "استفاد", "استفادوا", "تم توقيع",
+                  "بلغ إجمالي", "نجح", "نجحت", "تقدم خدماتها", "استقبلت", "أسفرت",
+                  "شملت", "وقع الكشف", "تلقى", "تلقت", "تم خلالها", "تم تنظيم"]
+
+
+def _has_word(text, word):
+    """كلمة كاملة، ومعاها صيغة «و+الفعل» اللي بتتكتب ملزوقة (وقدمت، وشملت)."""
+    t, w = norm(text), norm(word)
+    if " " in w:
+        return (" " + w + " ") in (" " + t + " ") or (" و" + w + " ") in (" " + t + " ")
+    return any(tok in (w, "و" + w) for tok in t.split())
+
+
+def is_results_article(text):
+    """خبر نتيجته اتعملت، مش إعلان عن موعد. لازم علامتين مختلفتين على الأقل."""
+    return sum(1 for w in RESULT_MARKERS if _has_word(text, w)) >= 2
+
+
 def cut_noise(text):
     """يقص أخبار الصفحة الجانبية حتى لا تدخل تخصصاتها في الخبر."""
     cut = len(text)
@@ -67,6 +92,7 @@ def cut_noise(text):
 def strip_dateline(text):
     text = DATELINE_RE.sub(" ", text)
     text = DATELINE2_RE.sub(" ", text)
+    text = DATELINE3_RE.sub(" ", text)
     return text
 
 
@@ -182,6 +208,8 @@ def _records_from(chunk, place, gov, pub, context=False):
 
     dates = []
     for m in DATE_RE.finditer(body):
+        if _is_result_sentence(body[:m.start()]):
+            continue
         month = MONTHS.get(m.group("m"))
         if not month:
             continue
@@ -220,15 +248,15 @@ def article_gov(title, text):
     الخبر مجمّع ومفيش احتياطي.
     """
     body = norm(text or "")
-    head = norm(title or "")
-    counts = {g: body.count(norm(g)) + 2 * head.count(norm(g)) for g in governors_in(title) or
-              [g for g in GOVERNORATES if norm(g) in body]}
-    if not counts:
-        return None
-    best = max(counts, key=counts.get)
-    others = [v for k, v in counts.items() if k != best]
-    if counts[best] >= 2 and counts[best] >= 2 * max(others or [0]):
-        return best
+    head = (title or "") + " " + (text or "")[:220]
+    # موضوع الخبر = المحافظة اللي في العنوان وأول سطور الخبر. لازم تكون واحدة بس،
+    # ولازم تتكرر في متن الخبر. ده بيمسك خبر «خطة القوافل» اللي بيسرد مواعيد من
+    # غير ما يعيد اسم المحافظة في كل سطر، وبيرفض الخبر المجمّع.
+    named = governors_in(head)
+    if len(named) == 1:
+        g = named[0]
+        if norm(head).count(norm(g)) + body.count(norm(g)) >= 2:
+            return g
     return None
 
 
@@ -272,6 +300,17 @@ def extract(article, review=None):
     raw = cut_noise(strip_dateline(digits(article.get("text", ""))))
     pub = date.fromisoformat(article["published_at"][:10])
     if not re.search(r"قوافل|قافلة|قافله", raw):
+        return []
+    if is_results_article(raw):
+        # خبر بيحكي عن قافلة خلصت: تاريخ النشر مش موعدها، فمفيش سجل
+        if review is not None:
+            review.append({
+                "url": article.get("url"), "title": article.get("title"),
+                "published_at": article.get("published_at"),
+                "clause": " ".join(raw.split())[:200], "governorate": None,
+                "markaz": None, "village": None, "facility": None,
+                "reason": "results_article: خبر عن قافلة اتعملت، مفيش موعد جاي",
+            })
         return []
 
     # تقسيم إلى جمل، ثم إلى مقاطع عند الفاصلة، ثم تجميع حتى يكتمل تاريخ + مكان
