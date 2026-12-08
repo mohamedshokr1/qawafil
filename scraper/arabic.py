@@ -51,6 +51,12 @@ def norm(s: str) -> str:
     return " ".join(s.split())
 
 
+def governors_in(text: str):
+    """كل المحافظات المذكورة في النص (مش أول واحدة بس)."""
+    t = norm(text or "")
+    return [g for g in GOVERNORATES if norm(g) in t]
+
+
 def find_governorate(text: str, hint: str = None):
     t = norm(text)
     for g in sorted(GOVERNORATES, key=len, reverse=True):

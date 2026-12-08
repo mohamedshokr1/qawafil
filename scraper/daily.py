@@ -27,6 +27,7 @@ from .quality import gate
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTICLES = os.path.join(ROOT, "data", "articles.json")
 CONVOYS = os.path.join(ROOT, "data", "convoys.json")
+REVIEW_DIR = os.path.join(ROOT, "data", "review")
 
 SLEEP = 1.5
 GOVERNORATES = list(ALL_GOVERNORATES)
@@ -151,7 +152,13 @@ def main():
     print("أخبار: %d قبل → %d بعد (جديد %d، فشل %d)" % (before, len(articles), added, failed))
 
     today = date.today()
-    convoys, rejected = publishable(build(articles, today=today), today, a.include_past)
+    review = []
+    convoys, rejected = publishable(build(articles, today=today, review=review), today, a.include_past)
+    # ملف مراجعة: كل اللي اترفض وليه، عشان يتراجع بالإيد
+    os.makedirs(REVIEW_DIR, exist_ok=True)
+    review_path = os.path.join(REVIEW_DIR, "rejected-%s.json" % today.isoformat())
+    save_json(review_path, {"generated_at": today.isoformat(), "count": len(review), "items": review})
+    print("مراجعة: %d سجل مرفوض اتحفظوا في %s" % (len(review), review_path))
     print("اتجاهل %d قافلة من الاستخراج (مكان مش مفهوم أو تاريخ بره النطاق أو خلصت)" % len(rejected))
     for c, why in rejected[:6]:
         print("  - %s | %s %s..%s | %s / %s" % (why, c.get("governorate"), c.get("date_from"),

@@ -7,7 +7,7 @@
 """
 import re
 from datetime import date
-from .arabic import (MONTHS, MONTH_RE, digits, norm, find_governorate,
+from .arabic import (MONTHS, MONTH_RE, digits, norm, find_governorate, governors_in, GOVERNORATES,
                      find_specialties, find_services, PAST_MARKERS)
 
 NUM = r"[0-9]{1,2}"
@@ -47,7 +47,11 @@ CLAUSE_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+|(?=\s(?:أما|اما|وفي|وف�
 
 
 NOISE = ["اقرأ أيضا", "اقرأ أيضًا", "أخبار ذات صلة", "الأكثر قراءة", "موضوعات متعلقة",
-         "تابعنا على", "شاهد أيضا", "المزيد من الأخبار", "قد يهمك"]
+         "تابعنا على", "شاهد أيضا", "المزيد من الأخبار", "قد يهمك",
+         # قوالب المواقع: قوائم وسوم و«أخبار المحافظات» في آخر الصفحة بتلزق
+         # أسماء محافظات مالهاش علاقة بالقافلة
+         "تابعوا آخر أخبار", "أضف للمفضلة", "أخبار المحافظات",
+         "الأكثر قراءة الآن", "اقرأ المزيد"]
 
 
 def cut_noise(text):
@@ -75,6 +79,33 @@ def _trim(words, stop=STOPN):
         if len(out) >= 3:
             break
     return " ".join(out).strip(" .،,")
+
+
+def _date_clause(buf):
+    """الجملة اللي فيها التاريخ نفسها (مش الـ buffer كله)."""
+    m = CROSS_RE.search(buf) or DATE_RE.search(buf)
+    if not m:
+        return buf
+    start = 0
+    for sep in CLAUSE_SPLIT.finditer(buf):
+        if sep.end() <= m.start():
+            start = sep.end()
+        else:
+            end = sep.start()
+            break
+    else:
+        end = len(buf)
+    return buf[start:end]
+
+
+def _place_near(buf, place):
+    """لو الـ buffer طويل، نقرا المكان من حوالين التاريخ نفسه مش من أوله."""
+    m = CROSS_RE.search(buf) or DATE_RE.search(buf)
+    if not m or len(buf) < 200:
+        return place
+    window = buf[max(0, m.start() - 140): m.end() + 140]
+    near = _place(window)
+    return near if any(near) else place
 
 
 def _place(clause):
@@ -180,11 +211,66 @@ def _records_from(chunk, place, gov, pub, context=False):
     return out
 
 
-def extract(article):
-    """article: dict(url, source, title, published_at 'YYYY-MM-DD', text, governorate_hint)."""
+def article_gov(title, text):
+    """المحافظة الغالبة على الخبر، أو None لو الخبر فعلاً بيخص أكتر من محافظة.
+
+    بنعدّ مرات ذكر كل محافظة (العنوان بيتحسب مرتين). لو واحدة منهم غالبة بفارق
+    واضح (ضعف اللي بعدها على الأقل)، يبقى الخبر عنها — ده بيغطي خبر «خطة القوافل»
+    اللي بيسرد مواعيد من غير ما يعيد اسم المحافظة في كل سطر. لو مفيش غلبة،
+    الخبر مجمّع ومفيش احتياطي.
+    """
+    body = norm(text or "")
+    head = norm(title or "")
+    counts = {g: body.count(norm(g)) + 2 * head.count(norm(g)) for g in governors_in(title) or
+              [g for g in GOVERNORATES if norm(g) in body]}
+    if not counts:
+        return None
+    best = max(counts, key=counts.get)
+    others = [v for k, v in counts.items() if k != best]
+    if counts[best] >= 2 and counts[best] >= 2 * max(others or [0]):
+        return best
+    return None
+
+
+def gov_from_clause(buf, title="", art_gov=None):
+    """(المحافظة، السبب) من جملة الموعد نفسها.
+
+    لو الجملة بتسمّي محافظة واحدة، هي محافظة القافلة. لو بتسمّي أكتر من واحدة،
+    أو مش بتسمّي أي محافظة، يبقى المحافظة مش مثبتة والقافلة ما تتنشرش. مش بناخد
+    المحافظة من عنوان الخبر ولا من تلميح البحث: الخبر المجمّع بيذكر محافظة في
+    العنوان وقوافل محافظات تانية في الجدول.
+    """
+    gs = governors_in(buf)
+    if len(gs) == 1:
+        return gs[0], "clause"
+    if len(gs) > 1:
+        return None, "clause_ambiguous: " + ", ".join(gs)
+    if art_gov:
+        return art_gov, "article_dominant"
+    return None, "no_governorate_in_clause"
+
+
+def extract(article, review=None):
+    """article: dict(url, source, title, published_at 'YYYY-MM-DD', text, governorate_hint).
+
+    review: قائمة اختيارية بتتضاف لها كل السجلات المرفوضة (لينك، جملة، اللي اتقري،
+    وسبب الرفض) عشان تتراجع بالإيد.
+    """
+    def _reject(clause, gov, place, why):
+        if review is None:
+            return
+        markaz, village, facility = place
+        review.append({
+            "url": article.get("url"),
+            "title": article.get("title"),
+            "published_at": article.get("published_at"),
+            "clause": " ".join(str(clause).split())[:400],
+            "governorate": gov,
+            "markaz": markaz, "village": village, "facility": facility,
+            "reason": why,
+        })
     raw = cut_noise(strip_dateline(digits(article.get("text", ""))))
     pub = date.fromisoformat(article["published_at"][:10])
-    gov = find_governorate(article.get("title", "") + " " + raw, article.get("governorate_hint"))
     if not re.search(r"قوافل|قافلة|قافله", raw):
         return []
 
@@ -193,6 +279,7 @@ def extract(article):
     for clause in CLAUSE_SPLIT.split(raw):
         segments.extend(re.split(r"[،,]", clause))
 
+    art_gov = article_gov(article.get("title", ""), raw)
     convoys, buf, last_place = [], "", (None, None, None)
     for seg in segments:
         seg = seg.strip()
@@ -202,11 +289,31 @@ def extract(article):
         place = _place(buf)
         has_date = bool(DATE_RE.search(buf) or CROSS_RE.search(buf))
         if has_date and any(place):
-            convoys.extend(_records_from(buf, place, gov, pub))
+            clause = _date_clause(buf)
+            near = _place(clause)
+            if not any(near):
+                _reject(buf, None, place, "no_place_in_clause")
+                last_place, buf = place, ""
+                continue
+            place = near
+            g, why = gov_from_clause(clause if governors_in(clause) else buf, article.get("title", ""), art_gov)
+            if g is None:
+                _reject(buf, g, place, why)
+            else:
+                for r in _records_from(buf, place, g, pub):
+                    r["gov_reason"] = why
+                    convoys.append(r)
             last_place, buf = place, ""
         elif has_date:
             if any(last_place) and len(buf) <= 420:
-                convoys.extend(_records_from(buf, last_place, gov, pub, context=True))
+                last_place = _place_near(buf, last_place)
+                g, why = gov_from_clause(buf, article.get("title", ""), art_gov)
+                if g is None:
+                    _reject(buf, g, last_place, why)
+                else:
+                    for r in _records_from(buf, last_place, g, pub, context=True):
+                        r["gov_reason"] = why
+                        convoys.append(r)
             buf = ""
         elif not has_date:
             if any(place):
