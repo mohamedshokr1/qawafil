@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from .arabic import norm, GOVERNORATES as ALL_GOVERNORATES
 
 GOVERNORATES = tuple(ALL_GOVERNORATES)
-MAX_AHEAD_DAYS = 180
+MAX_AHEAD_DAYS = 90
 
 NOISE = {
     "القرى", "والقرى", "ومدن", "ومراكز", "الاول", "الاثنين", "الثلاثاء", "اليوم",
@@ -41,7 +41,7 @@ def clean_place(value):
     return s
 
 
-def check(c, today=None):
+def check(c, today=None, allow_past=False):
     """(مقبول؟، سبب الرفض)."""
     today = today or date.today()
     if c.get("governorate") not in GOVERNORATES:
@@ -50,7 +50,7 @@ def check(c, today=None):
         return False, "تاريخ غير مكتمل"
     start = date.fromisoformat(c["date_from"])
     end = date.fromisoformat(c["date_to"])
-    if end < today:
+    if end < today and not allow_past:
         return False, "قافلة خلصت (%s)" % c["date_to"]
     if start > today + timedelta(days=MAX_AHEAD_DAYS):
         return False, "تاريخ بعيد أوي (%s)" % c["date_from"]
@@ -66,10 +66,10 @@ def check(c, today=None):
     return True, ""
 
 
-def gate(convoys, today=None):
+def gate(convoys, today=None, allow_past=False):
     """يرجّع (المقبول، [(قافلة، سبب الرفض)])."""
     ok, rejected = [], []
     for c in convoys:
-        good, why = check(c, today)
+        good, why = check(c, today, allow_past)
         (ok if good else rejected).append(c if good else (c, why))
     return ok, rejected

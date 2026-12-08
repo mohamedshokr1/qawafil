@@ -98,13 +98,33 @@ def build(articles, today=None):
     for a in articles:
         recs = extract(a)
         hint = a.get("governorate_hint")
+        body = norm(a.get("text", ""))
+        # محافظات مذكورة في عنوان الخبر: العنوان هو أوضح مكان لاسم المحافظة،
+        # ونص الصفحة فيه لينكات «أخبار المحافظات» بتذكر محافظات مالهاش علاقة.
+        title_govs = {g for g in GOVERNORATES if norm(g) in norm(a.get("title", ""))}
+        kept = []
         for r in recs:
-            # المحافظة اللي الخبر اتلقى بيها بتحل محل محافظة ناقصة أو مش معروفة،
-            # لكن لو النص ذكر محافظة معروفة بنسيبها هي (النص أدق من التلميح)
-            if hint and (not r.get("governorate") or r["governorate"] not in GOVERNORATES):
-                r["governorate"] = hint
-            r["services"] = find_services(a.get("text", ""))
-        per_article.extend(merge_ranges(recs))
+            # المحافظة اللي الخبر اتلقى بيها بتحل محل محافظة ناقصة أو مش معروفة.
+            # ولو الاستخراج طلع محافظة تانية، بنقارن: المحافظة اللي اسمها متكرر
+            # في نص الخبر أكتر هي الأصح (خبر إسماعيلية بيذكر «البحر الأحمر» مرة
+            # في جملة تانية، فالتلميح أدق).
+            # مفيش تعبئة من التلميح: المحافظة لازم تتقري من نص الخبر. خبر مجمّع
+            # بيذكر محافظة في العنوان وقوافل محافظات تانية في الجدول، والتلميح
+            # بيلزق كل القوافل بالمحافظة الغلط. اللي محافظته مش مقروءة بيتجاهل.
+            if r.get("governorate") and r["governorate"] not in GOVERNORATES:
+                r["governorate"] = None
+            # لو العنوان بيسمّي محافظة، القافلة لازم تكون فيها
+            if title_govs and r.get("governorate") and r["governorate"] not in title_govs:
+                r["governorate"] = None
+            # المكان لازم يكون مذكور في العنوان كمان: نص الصفحة فيه لينكات
+            # وقوائم محافظات بتلزق أماكن مالهاش علاقة بالقافلة
+            place = r.get("facility") or r.get("village") or r.get("markaz")
+            if place and norm(place) not in norm(a.get("title", "")):
+                r["governorate"] = None
+            if r.get("governorate") in GOVERNORATES:
+                r["services"] = find_services(a.get("text", ""))
+                kept.append(r)
+        per_article.extend(merge_ranges(kept))
     convoys = dedupe(per_article)
     for c in convoys:
         c["status"] = status_of(c, today)

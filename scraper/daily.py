@@ -49,6 +49,9 @@ def save_json(path, obj):
 
 def collect(articles, days=45, max_new=25, quiet=False, governorates=None):
     """يضيف أخبار جديدة على القائمة. بيرجع (عدد الجديد، عدد اللي فشل)."""
+    if max_new <= 0:   # جمع مقفول: بناء من الأخبار المحفوظة بس
+        return 0, 0
+
     known = {a.get("url") for a in articles}
     known |= {a.get("google_url") for a in articles if a.get("google_url")}
     known.discard(None)
@@ -111,11 +114,8 @@ def collect(articles, days=45, max_new=25, quiet=False, governorates=None):
 
 def publishable(convoys, today, include_past=False):
     """القوافل اللي ينفع تتنشر: مكان مفهوم وتاريخ في النطاق ومصدر منشور."""
-    ok, rejected = gate(convoys, today)
-    if include_past:
-        ok = [c for c in convoys if c.get("sources") and c.get("date_from") and c.get("date_to")]
-        rejected = []
-    return ok, rejected
+    # include_past = إعادة بناء: بنقبل اللي خلص كمان، بس بيفضل لازم مكان مفهوم ومصدر
+    return gate(convoys, today, allow_past=include_past)
 
 
 def prune_articles(articles, keep_days):
@@ -137,6 +137,8 @@ def main():
                     help="نصوص الأخبار الأقدم من كده بتتشال من data/articles.json")
     ap.add_argument("--governorates", nargs="*", default=[],
                     help="اقصر الجمع على محافظات معيّنة (افتراضي: كل المحافظات)")
+    ap.add_argument("--rebuild", action="store_true",
+                    help="ابنِ البيانات من الأول من الأخبار المحفوظة (تصحيح، مش التشغيل اليومي)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -154,7 +156,7 @@ def main():
     for c, why in rejected[:6]:
         print("  - %s | %s %s..%s | %s / %s" % (why, c.get("governorate"), c.get("date_from"),
                                                 c.get("date_to"), c.get("markaz"), c.get("village")))
-    existing = load_json(CONVOYS, {"convoys": []})
+    existing = {"convoys": []} if a.rebuild else load_json(CONVOYS, {"convoys": []})
     doc, stats = merge(existing, convoys, today=today, keep_past_days=a.keep_past_days)
 
     old_count = len((existing or {}).get("convoys") or [])

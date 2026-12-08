@@ -1,15 +1,11 @@
 {
   "generated_at": "2026-12-08",
-  "count": 22,
+  "count": 14,
   "governorates": [
-    "الأقصر",
     "الإسماعيلية",
-    "البحر الأحمر",
     "البحيرة",
     "الدقهلية",
-    "الشرقية",
-    "القاهرة",
-    "المنوفية"
+    "الشرقية"
   ],
   "convoys": [
     {
@@ -184,50 +180,10 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
-        },
-        {
-          "name": "شبكة تواصل الإخبارية",
-          "url": "https://twaslnews1.twaslnews.com/8799183/",
-          "published_at": "2026-12-04"
         }
       ],
       "status": "today",
       "id": "ismailia-2026-12-07-الاسماعيليه"
-    },
-    {
-      "governorate": "البحر الأحمر",
-      "markaz": null,
-      "village": "سرابيوم",
-      "facility": null,
-      "date_from": "2026-12-08",
-      "date_to": "2026-12-08",
-      "date_status": "confirmed",
-      "specialties": [
-        "تنظيم الأسرة",
-        "الباطنة",
-        "النساء",
-        "الأطفال",
-        "الرمد",
-        "الأسنان"
-      ],
-      "place_from_context": false,
-      "specialties_note": null,
-      "place_note": null,
-      "services": [
-        "التثقيف الصحي",
-        "الأشعة",
-        "معمل",
-        "صيدلية"
-      ],
-      "sources": [
-        {
-          "name": "بوابة دار الهلال",
-          "url": "https://darelhilal.com/News/3355979.aspx",
-          "published_at": "2026-12-02"
-        }
-      ],
-      "status": "today",
-      "id": "redsea-2026-12-08-x"
     },
     {
       "governorate": "البحيرة",
@@ -269,177 +225,6 @@
       ],
       "status": "today",
       "id": "beheira-2026-12-08-كفر-الدوار"
-    },
-    {
-      "governorate": "المنوفية",
-      "markaz": "مدينة كفر الدوار",
-      "village": "بولين وقرية كوم",
-      "facility": null,
-      "date_from": "2026-12-08",
-      "date_to": "2026-12-08",
-      "date_status": "confirmed",
-      "specialties": [
-        "الأطفال",
-        "الأسنان",
-        "الرمد",
-        "القلب"
-      ],
-      "place_from_context": true,
-      "specialties_note": null,
-      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
-      "services": [],
-      "sources": [
-        {
-          "name": "القاهرة 24",
-          "url": "https://www.cairo24.com/2528085",
-          "published_at": "2026-11-12"
-        }
-      ],
-      "status": "today",
-      "id": "menoufia-2026-12-08-ومدينه-كفر-الدوار"
-    },
-    {
-      "governorate": "المنوفية",
-      "markaz": "ابو المطامير محافظة",
-      "village": null,
-      "facility": null,
-      "date_from": "2026-12-08",
-      "date_to": "2026-12-08",
-      "date_status": "confirmed",
-      "specialties": [
-        "الباطنة",
-        "الأطفال",
-        "الجراحة",
-        "العظام",
-        "الأسنان",
-        "النساء والتوليد",
-        "تنظيم الأسرة",
-        "الجلدية",
-        "القلب"
-      ],
-      "place_from_context": true,
-      "specialties_note": null,
-      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
-      "services": [
-        "السونار",
-        "الأشعة",
-        "معمل",
-        "الطفيليات"
-      ],
-      "sources": [
-        {
-          "name": "القاهرة 24",
-          "url": "https://www.cairo24.com/2529316",
-          "published_at": "2026-11-15"
-        }
-      ],
-      "status": "today",
-      "id": "menoufia-2026-12-08-ابو-المطامير-محافظ"
-    },
-    {
-      "governorate": "المنوفية",
-      "markaz": null,
-      "village": "الملقة",
-      "facility": null,
-      "date_from": "2026-12-08",
-      "date_to": "2026-12-08",
-      "date_status": "confirmed",
-      "specialties": [
-        "الباطنة",
-        "الأطفال",
-        "الجراحة",
-        "العظام",
-        "الأسنان",
-        "النساء والتوليد",
-        "تنظيم الأسرة",
-        "الجلدية",
-        "القلب"
-      ],
-      "place_from_context": true,
-      "specialties_note": null,
-      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
-      "services": [
-        "الأشعة",
-        "السونار",
-        "الطفيليات"
-      ],
-      "sources": [
-        {
-          "name": "القاهرة 24",
-          "url": "https://www.cairo24.com/2526641",
-          "published_at": "2026-11-10"
-        },
-        {
-          "name": "القاهرة 24",
-          "url": "https://www.cairo24.com/2525432",
-          "published_at": "2026-11-07"
-        }
-      ],
-      "status": "today",
-      "id": "menoufia-2026-12-08-x"
-    },
-    {
-      "governorate": "المنوفية",
-      "markaz": "سنورس",
-      "village": "منشأة طنطاوي",
-      "facility": null,
-      "date_from": "2026-12-08",
-      "date_to": "2026-12-08",
-      "date_status": "confirmed",
-      "specialties": [
-        "القلب"
-      ],
-      "place_from_context": true,
-      "specialties_note": null,
-      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
-      "services": [],
-      "sources": [
-        {
-          "name": "القاهرة 24",
-          "url": "https://www.cairo24.com/2519638",
-          "published_at": "2026-10-28"
-        }
-      ],
-      "status": "today",
-      "id": "menoufia-2026-12-08-سنورس"
-    },
-    {
-      "governorate": "المنوفية",
-      "markaz": "أبو حمص",
-      "village": null,
-      "facility": null,
-      "date_from": "2026-12-08",
-      "date_to": "2026-12-08",
-      "date_status": "confirmed",
-      "specialties": [
-        "الأطفال",
-        "الباطنة",
-        "الجراحة",
-        "النساء",
-        "العظام",
-        "الأسنان",
-        "تنظيم الأسرة",
-        "الصدر",
-        "القلب"
-      ],
-      "place_from_context": true,
-      "specialties_note": null,
-      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
-      "services": [
-        "معمل",
-        "الطفيليات",
-        "الأشعة",
-        "السونار"
-      ],
-      "sources": [
-        {
-          "name": "القاهرة 24",
-          "url": "https://www.cairo24.com/2541613",
-          "published_at": "2026-12-06"
-        }
-      ],
-      "status": "today",
-      "id": "menoufia-2026-12-08-ابو-حمص"
     },
     {
       "governorate": "البحيرة",
@@ -508,11 +293,6 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
-        },
-        {
-          "name": "شبكة تواصل الإخبارية",
-          "url": "https://twaslnews1.twaslnews.com/8799183/",
-          "published_at": "2026-12-04"
         }
       ],
       "status": "upcoming",
@@ -626,11 +406,6 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
-        },
-        {
-          "name": "شبكة تواصل الإخبارية",
-          "url": "https://twaslnews1.twaslnews.com/8799183/",
-          "published_at": "2026-12-04"
         }
       ],
       "status": "upcoming",
@@ -678,31 +453,6 @@
       "id": "beheira-2026-12-22-دمنهور"
     },
     {
-      "governorate": "الأقصر",
-      "markaz": "رؤية",
-      "village": null,
-      "facility": null,
-      "date_from": "2026-12-26",
-      "date_to": "2026-12-26",
-      "date_status": "confirmed",
-      "specialties": [
-        "الكلى"
-      ],
-      "place_from_context": true,
-      "specialties_note": null,
-      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
-      "services": [],
-      "sources": [
-        {
-          "name": "موقع في الجامعة",
-          "url": "https://filgamaa.com/%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1/",
-          "published_at": "2026-12-06"
-        }
-      ],
-      "status": "upcoming",
-      "id": "luxor-2026-12-26-رويه"
-    },
-    {
       "governorate": "الإسماعيلية",
       "markaz": "فايد",
       "village": null,
@@ -728,11 +478,6 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
-        },
-        {
-          "name": "شبكة تواصل الإخبارية",
-          "url": "https://twaslnews1.twaslnews.com/8799183/",
-          "published_at": "2026-12-04"
         }
       ],
       "status": "upcoming",
@@ -778,44 +523,6 @@
       ],
       "status": "upcoming",
       "id": "beheira-2026-12-28-دمنهور"
-    },
-    {
-      "governorate": "القاهرة",
-      "markaz": null,
-      "village": null,
-      "facility": "مركز طبي الـ",
-      "date_from": "2027-05-15",
-      "date_to": "2027-05-15",
-      "date_status": "confirmed",
-      "specialties": [
-        "الباطنة",
-        "الأطفال",
-        "النساء والتوليد",
-        "الجلدية",
-        "الجراحة العامة",
-        "المسالك",
-        "الأنف والأذن",
-        "تنظيم الأسرة",
-        "العظام"
-      ],
-      "place_from_context": false,
-      "specialties_note": null,
-      "place_note": null,
-      "services": [
-        "الأشعة",
-        "معمل",
-        "الطفيليات",
-        "التثقيف الصحي"
-      ],
-      "sources": [
-        {
-          "name": "المصري اليوم",
-          "url": "https://www.almasryalyoum.com/news/details/4415123",
-          "published_at": "2026-11-19"
-        }
-      ],
-      "status": "upcoming",
-      "id": "cairo-2027-05-15-x"
     }
   ]
 }
