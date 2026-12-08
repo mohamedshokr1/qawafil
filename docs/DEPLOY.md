@@ -2,26 +2,39 @@
 
 ## 1) الصفحة على Cloudflare Pages
 
-```bash
-npm i -g wrangler
-wrangler login
-wrangler pages project create qawafil --production-branch main
-wrangler pages deploy site --project-name qawafil
-```
-
-النتيجة: `https://qawafil.pages.dev`.
-
-ملاحظة: `workers.dev` خاص بالـ Workers، والـ Pages بيطلع على `pages.dev`. لو مطلوب
-الموقع على `workers.dev` تحديدًا، انشره Worker بملف ثابت (assets) بدل Pages:
+المشروع اسمه `qawafil-demo`، ولينكه https://qawafil-demo.pages.dev/. اللي بيتنشر
+هو مجلد `dist/` (صفحة + `convoys.json`).
 
 ```bash
-wrangler deploy --config wrangler.site.toml
+python3 site/build.py     # بيطلع dist/index.html + dist/convoys.json
+
+export CLOUDFLARE_API_TOKEN=...        # توكن Pages:Edit
+export CLOUDFLARE_ACCOUNT_ID=...       # من `npx wrangler whoami`
+npx --yes wrangler@3 pages deploy dist --project-name qawafil-demo --branch main
 ```
 
-(الإعداد جاهز في `wrangler.site.toml` + `deploy/static-worker.js`، والنتيجة
-`https://qawafil.<account>.workers.dev`.)
+أو مرة واحدة على الجهاز: `npx wrangler login` وبعدها نفس أمر النشر من غير توكن.
 
-## 2) البوت على Cloudflare Workers
+الصفحة قالب واحد بيقرا `convoys.json` من نفس المجلد عند الفتح. عشان كده أي تحديث
+بيانات محتاج نشر جديد للمجلد، ومحتاج الاتنين (`index.html` و `convoys.json`) يترفعوا مع بعض.
+
+## 2) التشغيل اليومي على GitHub Actions
+
+الملف: `.github/workflows/daily.yml`. بيشتغل ٦ الصبح بتوقيت القاهرة (فيه موعدين
+UTC والخطوة الأولى بتتأكد إن ساعة القاهرة ٦ فعلًا، عشان التوقيت الصيفي).
+
+محتاج سرّين في الريبو (Settings → Secrets and variables → Actions → New repository secret):
+
+| الاسم | إيه هو |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | توكن Cloudflare بصلاحية Pages:Edit على الحساب |
+| `CLOUDFLARE_ACCOUNT_ID` | معرّف الحساب، بيظهر في `npx wrangler whoami` |
+
+من غير السرّين، الخطوة الأخيرة (النشر) هتفشل، لكن تحديث البيانات والكوميت هيكملوا.
+
+التشغيل بالإيد من تبويب Actions → «تحديث القوافل اليومي» → Run workflow.
+
+## 3) البوت على Cloudflare Workers (اختياري)
 
 ```bash
 cd bot
@@ -31,8 +44,6 @@ npx wrangler secret put VERIFY_TOKEN        # أي كلمة سر تختارها
 npx wrangler deploy
 ```
 
-النتيجة: `https://qawafil-bot.<account>.workers.dev`.
-
 بعدها في Meta for Developers:
 
 1. أنشئ تطبيق WhatsApp Business وأضف رقم.
@@ -40,20 +51,13 @@ npx wrangler deploy
 3. Verify token: نفس `VERIFY_TOKEN`.
 4. اشترك في حقل `messages`.
 
-الاختبار: ابعت «البحيرة» على الرقم، المفروض يرد بأقرب 3 قوافل مع المصادر.
-
-## 3) تحديث البيانات
-
-```bash
-python3 -m scraper.fetch --governorates الإسماعيلية البحيرة الشرقية الدقهلية --days 45
-python3 -m scraper.pipeline
-cd site && python3 build.py && wrangler pages deploy . --project-name qawafil
-cd ../bot && node build_data.mjs && npx wrangler deploy
-```
-
 ## 4) ملاحظات
 
-- `scraper/fetch.py` بيقرأ RSS أخبار جوجل لكل محافظة. بعض روابط جوجل بتحتاج فتح
-  لإظهار لينك الناشر الأصلي؛ لو حصل كده، استخدم `--urls` بلينكات الناشر مباشرة.
-- الأخبار اللي بتتكلم عن نتائج قوافل انتهت بتتجاهل تلقائيًا (مفيش تواريخ قادمة).
+- `scraper/gnews.py` بيحوّل لينك جوجل نيوز للينك الناشر عن طريق توكن الصفحة
+  (`data-n-a-sg` + `data-n-a-ts`). لو جوجل غيّر الصفحة، اللينك بيرجع `None` والخبر
+  بيتخطى — مفيش لينك مخمّن.
+- بعض الناشرين بيرفضوا الطلبات (403) زي الدستور وبوابة الأهرام؛ الخبر بيتخطى وبيتسجل
+  في اللوج، والتشغيل بيكمل.
+- الأخبار اللي بتتكلم عن نتائج قوافل انتهت بتتجاهل تلقائيًا (بوابة الجودة بترفض أي
+  قافلة تاريخها فات).
 - أي خبر بيذكر تاريخ بدون أرقام صريحة بيتسجل «غير مؤكد»، ومش بيتحول لتاريخ.

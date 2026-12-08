@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 MODE="${1:-all}"
-PROJECT="${PAGES_PROJECT:-qawafil}"
+PROJECT="${PAGES_PROJECT:-qawafil-demo}"
 WORKER="${WORKER_NAME:-qawafil-bot}"
 
 say() { printf '\n== %s\n' "$1"; }
@@ -44,11 +44,8 @@ if [ "$MODE" = "check" ]; then
 fi
 
 if [ "$MODE" != "bot" ] && [ "${SKIP_FETCH:-0}" != "1" ]; then
-  say "تحديث أخبار المحافظات"
-  python3 -m scraper.fetch --governorates الإسماعيلية البحيرة الشرقية الدقهلية --days 45 \
-    || echo "تعذر سحب أخبار جديدة — هنشر بالبيانات الموجودة"
-  python3 -m scraper.pipeline
-  python3 -m scraper.eval || echo "تحذير: الدقة أقل من الحد"
+  say "تحديث الأخبار والقوافل (نفس اللي بيشتغل كل يوم)"
+  python3 -m scraper.daily || echo "تعذر التحديث — هنشر بالبيانات الموجودة"
 fi
 
 if [ "$MODE" != "bot" ]; then

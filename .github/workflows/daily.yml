@@ -1,0 +1,74 @@
+name: تحديث القوافل اليومي
+
+# بيشتغل ٦ الصبح بتوقيت القاهرة. مصر بتغيّر التوقيت مرتين في السنة، عشان كده
+# فيه موعدين: 03:00 و04:00 بتوقيت UTC، والخطوة الأولى بتتأكد إن الساعة في
+# القاهرة ٦ فعلًا وتوقف التشغيل لو لأ. كده الموعد يفضل ٦ الصبح طول السنة.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "0 4 * * *"
+  workflow_dispatch: {}   # تشغيل بالإيد من تبويب Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: الساعة ٦ الصبح في القاهرة؟
+        id: gate
+        run: |
+          h=$(TZ=Africa/Cairo date +%H)
+          echo "الساعة في القاهرة: $h"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" = "06" ]; then
+            echo "run=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == '1'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == '1'
+        with:
+          python-version: "3.12"
+
+      - name: جمع الأخبار الجديدة ودمجها
+        if: steps.gate.outputs.run == '1'
+        run: python3 -m scraper.daily
+
+      - name: اختبارات
+        if: steps.gate.outputs.run == '1'
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: بناء الصفحة
+        if: steps.gate.outputs.run == '1'
+        run: python3 site/build.py
+
+      - name: حفظ التغييرات في الريبو
+        if: steps.gate.outputs.run == '1'
+        run: |
+          git config user.name "qawafil-bot"
+          git config user.email "qawafil-bot@users.noreply.github.com"
+          git add data dist
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير في البيانات النهاردة"
+          else
+            git commit -m "بيانات: تحديث يومي $(TZ=Africa/Cairo date +%F)"
+            git push
+          fi
+
+      - name: نشر على Cloudflare Pages
+        if: steps.gate.outputs.run == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@3 pages deploy dist \
+            --project-name qawafil-demo --branch main --commit-dirty=true
