@@ -1,11 +1,25 @@
 # -*- coding: utf-8 -*-
 """يبني صفحة واحدة مستقلة (HTML + CSS + JS + البيانات) من data/convoys.json."""
-import json, pathlib, datetime
+import base64, json, pathlib, re, datetime
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 doc = json.load(open(ROOT / "data" / "convoys.json", encoding="utf-8"))
 css = (HERE / "style.css").read_text(encoding="utf-8")
+
+
+def inline_fonts(text):
+    """يحول ملفات الخط إلى data URI عشان الصفحة تفضل ملف واحد بدون طلبات خارجية."""
+    def rep(m):
+        p = HERE / "fonts" / m.group(1)
+        if not p.exists():
+            return m.group(0)
+        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+        return 'url("data:font/woff2;base64,%s")' % b64
+    return re.sub(r'url\("fonts/([^"]+)"\)', rep, text)
+
+
+css = inline_fonts(css)
 js = (HERE / "app.js").read_text(encoding="utf-8")
 govs = ["الإسماعيلية", "البحيرة", "الشرقية", "الدقهلية"]
 chips = ['<button class="chip" data-gov="الكل" aria-pressed="true">الكل</button>']

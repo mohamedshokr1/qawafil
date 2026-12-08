@@ -112,7 +112,7 @@
       if (!items.length) return;
       shown += items.length;
       var h = el('h2', 'gov', g);
-      var n = el('span', null, ' — ' + items.length + (items.length === 1 ? ' قافلة' : ' قافلة'));
+      var n = el('span', null, items.length === 1 ? 'قافلة واحدة' : items.length === 2 ? 'قافلتان' : items.length + ' قوافل');
       h.appendChild(n);
       host.appendChild(h);
       items.forEach(function (c) { host.appendChild(card(c)); });
