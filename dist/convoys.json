@@ -1,13 +1,399 @@
 {
   "generated_at": "2026-12-08",
-  "count": 14,
+  "count": 34,
   "governorates": [
+    "الأقصر",
+    "الإسكندرية",
     "الإسماعيلية",
     "البحيرة",
     "الدقهلية",
-    "الشرقية"
+    "السويس",
+    "الشرقية",
+    "الغربية",
+    "القاهرة",
+    "القليوبية"
   ],
   "convoys": [
+    {
+      "governorate": "الشرقية",
+      "markaz": null,
+      "village": "المناصافور والمناطق المحيطة",
+      "facility": null,
+      "date_from": "2026-08-09",
+      "date_to": "2026-08-09",
+      "date_status": "confirmed",
+      "specialties": [],
+      "place_from_context": true,
+      "specialties_note": "غير مذكورة في الخبر",
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "اخبارك نت",
+          "url": "https://akhbarak.net/news/details/49576193/16/%D9%84%D8%B5%D8%AD%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9-%D8%A8%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9-%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D9%86%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%84%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%AA%D9%86%D8%B8%D9%85-%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9-%D8%B5%D9%88%D8%AA-%D8%A7%D9%84%D8%A3%D9%85%D8%A9",
+          "published_at": "2026-11-28"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-08-09-x"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": "منيا القمح يوم",
+      "village": "ميت بشار",
+      "facility": null,
+      "date_from": "2026-10-09",
+      "date_to": "2026-10-09",
+      "date_status": "confirmed",
+      "specialties": [
+        "الرمد",
+        "العظام",
+        "الأطفال",
+        "الجلدية",
+        "الأنف والأذن والحنجرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7157801",
+          "published_at": "2026-10-27"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-10-09-منيا-القمح-يوم"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": "منيا القمح يوم",
+      "village": "بيشة عامر",
+      "facility": null,
+      "date_from": "2026-10-10",
+      "date_to": "2026-10-10",
+      "date_status": "confirmed",
+      "specialties": [
+        "الرمد",
+        "العظام",
+        "الأطفال",
+        "الجلدية",
+        "الأنف والأذن والحنجرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7157801",
+          "published_at": "2026-10-27"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-10-10-منيا-القمح-يوم"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": null,
+      "village": "ميت سهيل يوم",
+      "facility": null,
+      "date_from": "2026-10-16",
+      "date_to": "2026-10-16",
+      "date_status": "confirmed",
+      "specialties": [
+        "الرمد",
+        "العظام",
+        "الأطفال",
+        "الجلدية",
+        "الأنف والأذن والحنجرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7157801",
+          "published_at": "2026-10-27"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-10-16-x"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": "منيا القمح يوم",
+      "village": "المحمدية",
+      "facility": null,
+      "date_from": "2026-10-17",
+      "date_to": "2026-10-17",
+      "date_status": "confirmed",
+      "specialties": [
+        "الرمد",
+        "العظام",
+        "الأطفال",
+        "الجلدية",
+        "الأنف والأذن والحنجرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7157801",
+          "published_at": "2026-10-27"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-10-17-منيا-القمح-يوم"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": "الإبراهيمية حيث شهدت",
+      "village": "الحلوات يوم",
+      "facility": null,
+      "date_from": "2026-10-23",
+      "date_to": "2026-10-23",
+      "date_status": "confirmed",
+      "specialties": [
+        "الرمد",
+        "العظام",
+        "الأطفال",
+        "الجلدية",
+        "الأنف والأذن والحنجرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7157801",
+          "published_at": "2026-10-27"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-10-23-الابراهيميه-حيث-شه"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": null,
+      "village": "كفور نجم يوم",
+      "facility": null,
+      "date_from": "2026-10-24",
+      "date_to": "2026-10-24",
+      "date_status": "confirmed",
+      "specialties": [
+        "الرمد",
+        "العظام",
+        "الأطفال",
+        "الجلدية",
+        "الأنف والأذن والحنجرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7157801",
+          "published_at": "2026-10-27"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-10-24-x"
+    },
+    {
+      "governorate": "القاهرة",
+      "markaz": "شباب منشأة ناصر",
+      "village": null,
+      "facility": null,
+      "date_from": "2026-10-31",
+      "date_to": "2026-10-31",
+      "date_status": "confirmed",
+      "specialties": [],
+      "place_from_context": true,
+      "specialties_note": "غير مذكورة في الخبر",
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [
+        "صيدلية",
+        "الأشعة"
+      ],
+      "sources": [
+        {
+          "name": "بوابة أخبار اليوم الإلكترونية",
+          "url": "https://akhbarelyom.com/news/newdetails/4899772/1/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%8A%D8%B4%D9%87%D8%AF-%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D8%A3%D9%83%D8%A8%D8%B1-%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9",
+          "published_at": "2026-10-31"
+        }
+      ],
+      "status": "past",
+      "id": "cairo-2026-10-31-شباب-منشاه-ناصر"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": "مطاي وذلك",
+      "village": null,
+      "facility": null,
+      "date_from": "2026-11-02",
+      "date_to": "2026-11-03",
+      "date_status": "confirmed",
+      "specialties": [],
+      "place_from_context": false,
+      "specialties_note": "غير مذكورة في الخبر",
+      "place_note": "اسم القرية غير واضح في الخبر",
+      "services": [],
+      "sources": [
+        {
+          "name": "المصري اليوم",
+          "url": "https://www.almasryalyoum.com/news/details/4401599",
+          "published_at": "2026-11-04"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-11-02-مطاي-وذلك"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": "كفر الدوار وذلك",
+      "village": "الملقة",
+      "facility": null,
+      "date_from": "2026-11-10",
+      "date_to": "2026-11-11",
+      "date_status": "confirmed",
+      "specialties": [
+        "الأطفال",
+        "الأسنان",
+        "الرمد",
+        "الباطنة",
+        "الجراحة",
+        "العظام",
+        "النساء والتوليد",
+        "تنظيم الأسرة",
+        "الجلدية"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [
+        "الأشعة",
+        "السونار",
+        "الطفيليات"
+      ],
+      "sources": [
+        {
+          "name": "الخبر لايف",
+          "url": "https://alkhabrlive.com/bahrawy/%D8%A7%D9%84%D9%83%D8%B4%D9%81-%D8%B9%D9%84%D9%89-1484-%D8%B7%D9%81%D9%84%D8%A7-%D8%AE%D9%84%D8%A7%D9%84-%D9%82%D9%88%D8%A7%D9%81%D9%84-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%B1-%D8%A8%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A9-%D8%B6%D9%85%D9%86-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%A3%D8%B5%D8%AD%D8%A7%D8%A1",
+          "published_at": "2026-11-12"
+        }
+      ],
+      "status": "past",
+      "id": "beheira-2026-11-10-كفر-الدوار-وذلك"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": "أبو المطامير وذلك",
+      "village": "الياسينية",
+      "facility": null,
+      "date_from": "2026-11-15",
+      "date_to": "2026-11-16",
+      "date_status": "confirmed",
+      "specialties": [
+        "الأطفال",
+        "الباطنة",
+        "الجراحة",
+        "العظام",
+        "الأسنان",
+        "النساء والتوليد",
+        "تنظيم الأسرة",
+        "الجلدية"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [
+        "الأشعة",
+        "السونار",
+        "معمل",
+        "الطفيليات"
+      ],
+      "sources": [
+        {
+          "name": "الخبر لايف",
+          "url": "https://alkhabrlive.com/bahrawy/%D8%B6%D9%85%D9%86-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%A3%D8%B5%D8%AD%D8%A7%D8%A1-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-965-%D8%AE%D8%AF%D9%85%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%AE%D9%84%D8%A7%D9%84-%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D9%82%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%83%D9%86%D8%A7%D8%A6%D8%B3-%D8%A8%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%B1-%D8%A8%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A9",
+          "published_at": "2026-11-16"
+        }
+      ],
+      "status": "past",
+      "id": "beheira-2026-11-15-ابو-المطامير-وذلك"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": "إيتاي البارود",
+      "village": "جبارس",
+      "facility": null,
+      "date_from": "2026-11-22",
+      "date_to": "2026-11-22",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "الأطفال",
+        "الجراحة",
+        "العظام",
+        "الأسنان",
+        "الصدر",
+        "النساء",
+        "تنظيم الأسرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [
+        "السونار",
+        "الأشعة",
+        "معمل",
+        "الطفيليات"
+      ],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7190645",
+          "published_at": "2026-11-22"
+        }
+      ],
+      "status": "past",
+      "id": "beheira-2026-11-22-ايتاي-البارود-اليو"
+    },
+    {
+      "governorate": "السويس",
+      "markaz": "طنطا طلاب جامعة",
+      "village": null,
+      "facility": null,
+      "date_from": "2026-11-29",
+      "date_to": "2026-11-29",
+      "date_status": "confirmed",
+      "specialties": [],
+      "place_from_context": true,
+      "specialties_note": "غير مذكورة في الخبر",
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "po-news-eg.net",
+          "url": "https://po-news-eg.net/News_Details.aspx?id=117736&Title=%D8%BA%D8%AF%D9%8B%D8%A7-%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D8%AD%D8%B2%D8%A8-%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D9%88%D8%B7%D9%86-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%A3%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D9%85",
+          "published_at": "2026-11-28"
+        }
+      ],
+      "status": "past",
+      "id": "suez-2026-11-29-طنطا-طلاب-جامعه"
+    },
     {
       "governorate": "الدقهلية",
       "markaz": "ميت غمر",
@@ -46,10 +432,62 @@
       "id": "dakahlia-2026-11-30-ميت-غمر"
     },
     {
+      "governorate": "القليوبية",
+      "markaz": "رؤية للعيون",
+      "village": null,
+      "facility": null,
+      "date_from": "2026-11-30",
+      "date_to": "2026-11-30",
+      "date_status": "confirmed",
+      "specialties": [
+        "الكلى",
+        "العيون"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "الأسبوع",
+          "url": "https://www.elaosboa.com/3044960/",
+          "published_at": "2026-12-06"
+        }
+      ],
+      "status": "past",
+      "id": "qalyubia-2026-11-30-رويه-للعيون"
+    },
+    {
+      "governorate": "الأقصر",
+      "markaz": "رؤية للعيون",
+      "village": null,
+      "facility": null,
+      "date_from": "2026-12-01",
+      "date_to": "2026-12-03",
+      "date_status": "confirmed",
+      "specialties": [
+        "الكلى",
+        "العيون"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "الأسبوع",
+          "url": "https://www.elaosboa.com/3044960/",
+          "published_at": "2026-12-06"
+        }
+      ],
+      "status": "past",
+      "id": "luxor-2026-12-01-رويه-للعيون"
+    },
+    {
       "governorate": "الشرقية",
       "markaz": "العاشر من رمضان",
       "village": null,
-      "facility": "مركز طبي الحي العاشر غرب",
+      "facility": "مركز طبي الحي",
       "date_from": "2026-12-03",
       "date_to": "2026-12-04",
       "date_status": "confirmed",
@@ -83,6 +521,32 @@
       "id": "sharqia-2026-12-03-العاشر-من-رمضان"
     },
     {
+      "governorate": "الغربية",
+      "markaz": "رؤية للعيون",
+      "village": null,
+      "facility": null,
+      "date_from": "2026-12-04",
+      "date_to": "2026-12-04",
+      "date_status": "confirmed",
+      "specialties": [
+        "الكلى",
+        "العيون"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "الأسبوع",
+          "url": "https://www.elaosboa.com/3044960/",
+          "published_at": "2026-12-06"
+        }
+      ],
+      "status": "past",
+      "id": "gharbia-2026-12-04-رويه-للعيون"
+    },
+    {
       "governorate": "الإسماعيلية",
       "markaz": "أبو صوير",
       "village": null,
@@ -108,51 +572,68 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
+        },
+        {
+          "name": "شبكة تواصل الإخبارية",
+          "url": "https://twaslnews1.twaslnews.com/8799183/",
+          "published_at": "2026-12-04"
         }
       ],
       "status": "past",
       "id": "ismailia-2026-12-05-ابو-صوير"
     },
     {
-      "governorate": "البحيرة",
-      "markaz": "ابو حمص",
-      "village": "بلقطر الغربية",
+      "governorate": "الأقصر",
+      "markaz": "رؤية للعيون",
+      "village": null,
       "facility": null,
-      "date_from": "2026-12-06",
+      "date_from": "2026-12-07",
       "date_to": "2026-12-07",
       "date_status": "confirmed",
       "specialties": [
-        "الباطنة",
-        "الأطفال",
-        "الرمد",
-        "الجراحة",
-        "العظام",
-        "النساء والتوليد",
-        "الجلدية",
-        "الأسنان",
-        "تنظيم الأسرة"
+        "الكلى",
+        "العيون"
       ],
       "place_from_context": false,
       "specialties_note": null,
       "place_note": null,
-      "services": [
-        "التحاليل",
-        "الأشعة",
-        "معمل",
-        "الطفيليات",
-        "السونار",
-        "التثقيف الصحي",
-        "صيدلية"
-      ],
+      "services": [],
       "sources": [
         {
-          "name": "الجمهورية أونلاين",
-          "url": "https://www.gomhuriaonline.com/5056342",
-          "published_at": "2026-12-03"
+          "name": "الأسبوع",
+          "url": "https://www.elaosboa.com/3044960/",
+          "published_at": "2026-12-06"
         }
       ],
       "status": "past",
-      "id": "beheira-2026-12-06-ابو-حمص"
+      "id": "luxor-2026-12-07-رويه-للعيون"
+    },
+    {
+      "governorate": "الإسكندرية",
+      "markaz": "مدينة القنطرة شرق",
+      "village": "التقدم",
+      "facility": null,
+      "date_from": "2026-12-07",
+      "date_to": "2026-12-07",
+      "date_status": "confirmed",
+      "specialties": [
+        "الأطفال",
+        "الكلى",
+        "العظام"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "جريدة المال",
+          "url": "https://almalnews.com/2152171/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D8%AA%D9%86%D8%B8%D9%85-%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%82%D9%86%D8%B7%D8%B1%D8%A9/",
+          "published_at": "2026-12-07"
+        }
+      ],
+      "status": "past",
+      "id": "alexandria-2026-12-07-ومدينه-القنطره-شرق"
     },
     {
       "governorate": "الإسماعيلية",
@@ -180,10 +661,85 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
+        },
+        {
+          "name": "شبكة تواصل الإخبارية",
+          "url": "https://twaslnews1.twaslnews.com/8799183/",
+          "published_at": "2026-12-04"
         }
       ],
       "status": "today",
       "id": "ismailia-2026-12-07-الاسماعيليه"
+    },
+    {
+      "governorate": "الشرقية",
+      "markaz": null,
+      "village": "تم صرف العلاج",
+      "facility": null,
+      "date_from": "2026-12-07",
+      "date_to": "2026-12-07",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "الجراحة العامة",
+        "العظام",
+        "الأطفال",
+        "النساء والتوليد",
+        "الجلدية",
+        "الأنف والأذن والحنجرة",
+        "الرمد",
+        "الأسنان"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [
+        "معمل"
+      ],
+      "sources": [
+        {
+          "name": "بوابة الدولة الاخبارية",
+          "url": "https://www.aldawlanews.com/1387919",
+          "published_at": "2026-11-07"
+        }
+      ],
+      "status": "past",
+      "id": "sharqia-2026-12-07-x"
+    },
+    {
+      "governorate": "الإسماعيلية",
+      "markaz": null,
+      "village": "سرابيوم",
+      "facility": null,
+      "date_from": "2026-12-08",
+      "date_to": "2026-12-08",
+      "date_status": "confirmed",
+      "specialties": [
+        "تنظيم الأسرة",
+        "الباطنة",
+        "النساء",
+        "الأطفال",
+        "الرمد",
+        "الأسنان"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [
+        "التثقيف الصحي",
+        "الأشعة",
+        "معمل",
+        "صيدلية"
+      ],
+      "sources": [
+        {
+          "name": "بوابة دار الهلال",
+          "url": "https://darelhilal.com/News/3355979.aspx",
+          "published_at": "2026-12-02"
+        }
+      ],
+      "status": "today",
+      "id": "ismailia-2026-12-08-x"
     },
     {
       "governorate": "البحيرة",
@@ -293,6 +849,11 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
+        },
+        {
+          "name": "شبكة تواصل الإخبارية",
+          "url": "https://twaslnews1.twaslnews.com/8799183/",
+          "published_at": "2026-12-04"
         }
       ],
       "status": "upcoming",
@@ -406,6 +967,11 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
+        },
+        {
+          "name": "شبكة تواصل الإخبارية",
+          "url": "https://twaslnews1.twaslnews.com/8799183/",
+          "published_at": "2026-12-04"
         }
       ],
       "status": "upcoming",
@@ -453,6 +1019,31 @@
       "id": "beheira-2026-12-22-دمنهور"
     },
     {
+      "governorate": "الأقصر",
+      "markaz": "رؤية",
+      "village": null,
+      "facility": null,
+      "date_from": "2026-12-26",
+      "date_to": "2026-12-26",
+      "date_status": "confirmed",
+      "specialties": [
+        "الكلى"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "موقع في الجامعة",
+          "url": "https://filgamaa.com/%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1/",
+          "published_at": "2026-12-06"
+        }
+      ],
+      "status": "upcoming",
+      "id": "luxor-2026-12-26-رويه"
+    },
+    {
       "governorate": "الإسماعيلية",
       "markaz": "فايد",
       "village": null,
@@ -478,6 +1069,11 @@
           "name": "الجمهورية أونلاين",
           "url": "https://www.gomhuriaonline.com/5056763",
           "published_at": "2026-12-03"
+        },
+        {
+          "name": "شبكة تواصل الإخبارية",
+          "url": "https://twaslnews1.twaslnews.com/8799183/",
+          "published_at": "2026-12-04"
         }
       ],
       "status": "upcoming",
