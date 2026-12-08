@@ -6,10 +6,19 @@
 import argparse, json, re
 from datetime import date, timedelta
 from .extract import extract
-from .arabic import norm, find_services, CORE_GOVERNORATES
+from .arabic import norm, find_services, GOVERNORATES
 
-SLUG = {"الإسماعيلية": "ismailia", "البحيرة": "beheira", "الشرقية": "sharqia",
-        "الدقهلية": "dakahlia"}
+SLUG = {
+    "القاهرة": "cairo", "الجيزة": "giza", "الإسكندرية": "alexandria",
+    "الدقهلية": "dakahlia", "البحر الأحمر": "redsea", "البحيرة": "beheira",
+    "الفيوم": "fayoum", "الغربية": "gharbia", "الإسماعيلية": "ismailia",
+    "المنوفية": "menoufia", "المنيا": "minya", "القليوبية": "qalyubia",
+    "الوادي الجديد": "newvalley", "السويس": "suez", "أسوان": "aswan",
+    "أسيوط": "assiut", "بني سويف": "benisuef", "بورسعيد": "portsaid",
+    "دمياط": "damietta", "الشرقية": "sharqia", "جنوب سيناء": "southsinai",
+    "كفر الشيخ": "kafrelsheikh", "مطروح": "matrouh", "الأقصر": "luxor",
+    "قنا": "qena", "شمال سيناء": "northsinai", "سوهاج": "sohag",
+}
 
 
 def _key(c):
@@ -88,7 +97,12 @@ def build(articles, today=None):
     per_article = []
     for a in articles:
         recs = extract(a)
+        hint = a.get("governorate_hint")
         for r in recs:
+            # المحافظة اللي الخبر اتلقى بيها بتحل محل محافظة ناقصة أو مش معروفة،
+            # لكن لو النص ذكر محافظة معروفة بنسيبها هي (النص أدق من التلميح)
+            if hint and (not r.get("governorate") or r["governorate"] not in GOVERNORATES):
+                r["governorate"] = hint
             r["services"] = find_services(a.get("text", ""))
         per_article.extend(merge_ranges(recs))
     convoys = dedupe(per_article)

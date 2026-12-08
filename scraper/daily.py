@@ -19,6 +19,7 @@ from datetime import date
 
 from . import fetch as F
 from .gnews import decode
+from .arabic import GOVERNORATES as ALL_GOVERNORATES
 from .merge import merge
 from .pipeline import build
 from .quality import gate
@@ -28,7 +29,7 @@ ARTICLES = os.path.join(ROOT, "data", "articles.json")
 CONVOYS = os.path.join(ROOT, "data", "convoys.json")
 
 SLEEP = 1.5
-GOVERNORATES = ["الإسماعيلية", "البحيرة", "الشرقية", "الدقهلية"]
+GOVERNORATES = list(ALL_GOVERNORATES)
 
 
 def load_json(path, default):
@@ -46,14 +47,14 @@ def save_json(path, obj):
     os.replace(tmp, path)
 
 
-def collect(articles, days=45, max_new=25, quiet=False):
+def collect(articles, days=45, max_new=25, quiet=False, governorates=None):
     """يضيف أخبار جديدة على القائمة. بيرجع (عدد الجديد، عدد اللي فشل)."""
     known = {a.get("url") for a in articles}
     known |= {a.get("google_url") for a in articles if a.get("google_url")}
     known.discard(None)
 
     found, seen = [], set()
-    for gov in GOVERNORATES:
+    for gov in (governorates or GOVERNORATES):
         for q in F.QUERIES.get(gov, ['"قوافل طبية" ' + gov]):
             try:
                 items = F.rss_items(q, days)
@@ -134,6 +135,8 @@ def main():
                     help="ضيف كمان القوافل اللي خلصت (الافتراضي: النهاردة والجاي بس)")
     ap.add_argument("--keep-articles-days", type=int, default=90,
                     help="نصوص الأخبار الأقدم من كده بتتشال من data/articles.json")
+    ap.add_argument("--governorates", nargs="*", default=[],
+                    help="اقصر الجمع على محافظات معيّنة (افتراضي: كل المحافظات)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -142,7 +145,7 @@ def main():
     if pruned:
         print("شال %d خبر قديم من الكاش" % pruned)
     before = len(articles)
-    added, failed = collect(articles, a.days, a.max_new)
+    added, failed = collect(articles, a.days, a.max_new, governorates=a.governorates)
     print("أخبار: %d قبل → %d بعد (جديد %d، فشل %d)" % (before, len(articles), added, failed))
 
     today = date.today()

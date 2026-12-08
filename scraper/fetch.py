@@ -13,12 +13,12 @@ from html.parser import HTMLParser
 UA = "Mozilla/5.0 (compatible; QawafilBot/1.0; +https://github.com/mohamedshokr1/qawafil)"
 RSS = ("https://news.google.com/rss/search?q={q}&hl=ar&gl=EG&ceid=EG:ar")
 
-QUERIES = {
-    "الإسماعيلية": ['"قوافل طبية" الإسماعيلية', '"قافلة طبية" الإسماعيلية'],
-    "البحيرة": ['"قوافل طبية" البحيرة', '"خطة القوافل" البحيرة'],
-    "الشرقية": ['"قوافل طبية" الشرقية', '"قافلة طبية" الشرقية'],
-    "الدقهلية": ['"قوافل طبية" الدقهلية', '"قافلة طبية" الدقهلية'],
-}
+from .arabic import GOVERNORATES as ALL_GOVERNORATES
+
+# استعلامين لكل محافظة: «قوافل طبية» و«قافلة طبية». تغطية كل محافظات مصر.
+QUERIES = {g: ['"قوافل طبية" %s' % g, '"قافلة طبية" %s' % g] for g in ALL_GOVERNORATES}
+# محافظات بنجرّب معاها صيغة تانية كمان لأن إعلاناتها بتتكتب بالاسم ده
+QUERIES["البحيرة"] = ['"قوافل طبية" البحيرة', '"خطة القوافل" البحيرة']
 
 
 RETRY_CODES = (429, 500, 502, 503, 504)

@@ -104,7 +104,7 @@ class QualityTests(unittest.TestCase):
         self.assertIn("خلصت", why)
 
     def test_out_of_scope_governorate_is_rejected(self):
-        ok, _ = check(convoy(governorate="الإسكندرية"), TODAY)
+        ok, _ = check(convoy(governorate="بغداد"), TODAY)
         self.assertFalse(ok)
 
     def test_garbage_place_is_rejected(self):
@@ -125,6 +125,25 @@ class QualityTests(unittest.TestCase):
         ok, rejected = gate([convoy(), convoy(id="bad", markaz=None, village="الأول")], TODAY)
         self.assertEqual(len(ok), 1)
         self.assertEqual(len(rejected), 1)
+
+    def test_all_27_governorates_are_in_scope(self):
+        from scraper.arabic import GOVERNORATES
+        self.assertEqual(len(GOVERNORATES), 27)
+        for g in GOVERNORATES:
+            ok, why = check(convoy(governorate=g), TODAY)
+            self.assertTrue(ok, "%s: %s" % (g, why))
+
+    def test_sinai_is_two_separate_governorates(self):
+        from scraper.arabic import GOVERNORATES
+        self.assertIn("شمال سيناء", GOVERNORATES)
+        self.assertIn("جنوب سيناء", GOVERNORATES)
+        north, _ = merge({"convoys": []}, [convoy(governorate="شمال سيناء", id="n")], today=TODAY)
+        south, _ = merge({"convoys": []}, [convoy(governorate="جنوب سيناء", id="s")], today=TODAY)
+        both, stats = merge(north, [convoy(governorate="جنوب سيناء", id="s")], today=TODAY)
+        self.assertEqual(north["count"], 1)
+        self.assertEqual(south["count"], 1)
+        self.assertEqual(both["count"], 2)
+        self.assertEqual(stats["added"], 1)
 
 
 class BuildTests(unittest.TestCase):

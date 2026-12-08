@@ -7,9 +7,9 @@
 import re
 from datetime import date, timedelta
 
-from .arabic import norm
+from .arabic import norm, GOVERNORATES as ALL_GOVERNORATES
 
-GOVERNORATES = ("الإسماعيلية", "البحيرة", "الشرقية", "الدقهلية")
+GOVERNORATES = tuple(ALL_GOVERNORATES)
 MAX_AHEAD_DAYS = 180
 
 NOISE = {
