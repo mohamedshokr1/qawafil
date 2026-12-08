@@ -6,7 +6,7 @@
 
 لا يحتاج أي مكتبة خارجية. النتيجة ملف JSON بنفس شكل ما يقرأه pipeline.py.
 """
-import argparse, html, json, re, sys, time, urllib.parse, urllib.request
+import argparse, html, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 
@@ -21,16 +21,36 @@ QUERIES = {
 }
 
 
-def get(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,en"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
-    for enc in ("utf-8", "cp1256", "windows-1256"):
+RETRY_CODES = (429, 500, 502, 503, 504)
+
+
+def get(url, timeout=20, tries=3):
+    """طلب واحد بمحاولات إعادة: 429 أو خطأ سيرفر → انتظار متزايد ثم محاولة تانية."""
+    last = None
+    for i in range(tries):
         try:
-            return raw.decode(enc)
-        except UnicodeDecodeError:
-            continue
-    return raw.decode("utf-8", "ignore")
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,en"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+            for enc in ("utf-8", "cp1256", "windows-1256"):
+                try:
+                    return raw.decode(enc)
+                except UnicodeDecodeError:
+                    continue
+            return raw.decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in RETRY_CODES and i < tries - 1:
+                time.sleep(4 * (i + 1))
+                continue
+            raise
+        except Exception as e:  # مهلة، انقطاع، DNS
+            last = e
+            if i < tries - 1:
+                time.sleep(2 * (i + 1))
+                continue
+            raise
+    raise last
 
 
 class TextExtractor(HTMLParser):
@@ -102,13 +122,28 @@ def main():
     ap.add_argument("--urls", nargs="*", default=[])
     ap.add_argument("--days", type=int, default=45)
     ap.add_argument("--out", default="data/articles.json")
+    ap.add_argument("--max-articles", type=int, default=40, help="حد أقصى لعدد الأخبار في الجلسة الواحدة")
     a = ap.parse_args()
+
+    # نصوص جاهزة من تشغيل سابق: منعيدش جلبها، ومنضيّعش شغل لو الجلسة اتقطعت
+    done = {}
+    try:
+        with open(a.out, encoding="utf-8") as f:
+            for it in json.load(f):
+                if it.get("url") and it.get("text"):
+                    done[it["url"]] = it
+    except Exception:
+        pass
+    if done:
+        print("نصوص محفوظة من قبل:", len(done))
 
     found, seen = [], set()
     for gov in a.governorates:
         for q in QUERIES.get(gov, ['"قوافل طبية" ' + gov]):
             try:
-                for it in rss_items(q, a.days):
+                items = rss_items(q, a.days)
+                print("RSS:", q, "→", len(items), "خبر")
+                for it in items:
                     if it["url"] in seen:
                         continue
                     seen.add(it["url"])
@@ -120,21 +155,40 @@ def main():
     for u in a.urls:
         found.append({"url": u, "title": "", "source": "", "published_at": date.today().isoformat()})
 
-    out = []
+    # نبدأ من المحفوظ: لو الشبكة فشلت الجلسة دي، البيانات القديمة تفضل زي ما هي
+    out = list(done.values())
+    out_urls = {it["url"] for it in out}
+    failed = 0
+
+    def save():
+        with open(a.out, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=2)
+
     for it in found:
+        if it["url"] in out_urls:
+            continue
+        if len(out) >= a.max_articles:
+            break
         try:
             it["text"] = article_text(it["url"])
         except Exception as e:
+            failed += 1
             print("جلب فشل:", it["url"], e, file=sys.stderr)
             continue
-        if len(it.get("text", "")) > 300 and "قوافل" in it["text"] or "قافلة" in it.get("text", ""):
+        txt = it.get("text", "")
+        if len(txt) > 300 and ("قوافل" in txt or "قافلة" in txt):
             out.append(it)
+            out_urls.add(it["url"])
+            save()  # حفظ بعد كل خبر: الجلسة لو اتقطعت مفيش شغل يضيع
         time.sleep(1)
 
-    with open(a.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
-    print("حُفظ", len(out), "خبرًا في", a.out)
+    if not out:
+        print("تحذير: مفيش أي خبر اتجمع — الملف", a.out, "سايب زي ما هو", file=sys.stderr)
+        return 1
+    save()
+    print("حُفظ", len(out), "خبرًا في", a.out, "| فشل جلب:", failed)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)
