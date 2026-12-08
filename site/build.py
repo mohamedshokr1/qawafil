@@ -1,78 +1,53 @@
 # -*- coding: utf-8 -*-
-"""يبني صفحة واحدة مستقلة (HTML + CSS + JS + البيانات) من data/convoys.json."""
-import base64, json, pathlib, re, datetime
+"""بناء مجلد النشر: dist/index.html + dist/convoys.json.
 
-HERE = pathlib.Path(__file__).parent
-ROOT = HERE.parent
-doc = json.load(open(ROOT / "data" / "convoys.json", encoding="utf-8"))
-css = (HERE / "style.css").read_text(encoding="utf-8")
+الصفحة قالب ثابت، والبيانات ملف JSON منفصل بتقراه الصفحة عند الفتح.
+الشكل والألوان والفوتر ما بيتغيروش هنا خالص؛ التغيير الوحيد إن تاريخ
+«آخر تحديث» بيتكتب من تاريخ آخر تحديث للبيانات.
 
-
-def inline_fonts(text):
-    """يحول ملفات الخط إلى data URI عشان الصفحة تفضل ملف واحد بدون طلبات خارجية."""
-    def rep(m):
-        p = HERE / "fonts" / m.group(1)
-        if not p.exists():
-            return m.group(0)
-        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
-        return 'url("data:font/woff2;base64,%s")' % b64
-    return re.sub(r'url\("fonts/([^"]+)"\)', rep, text)
-
-
-css = inline_fonts(css)
-js = (HERE / "app.js").read_text(encoding="utf-8")
-govs = ["الإسماعيلية", "البحيرة", "الشرقية", "الدقهلية"]
-chips = ['<button class="chip" data-gov="الكل" aria-pressed="true">الكل</button>']
-for g in govs:
-    chips.append('<button class="chip" data-gov="%s" aria-pressed="false">%s</button>' % (g, g))
-
-html = """<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قوافل — تقويم القوافل الطبية المجانية في مصر</title>
-<meta name="description" content="تقويم القوافل الطبية المجانية في محافظات مصر، مرتب بالمحافظة والتاريخ، وكل قافلة معاها مصدرها من الأخبار المحلية.">
-<style>
-%CSS%
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="site">
-    <h1>قوافل</h1>
-    <p class="sub">تقويم القوافل الطبية المجانية في مصر</p>
-    <p class="meta">المواعيد مأخوذة من إعلانات مديريات الصحة في الجرايد المحلية. كل قافلة معاها لينك الخبر، والموعد اللي مش مؤكد مكتوب عليه «غير مؤكد». آخر تحديث للبيانات: <span id="stamp">—</span>.</p>
-  </header>
-
-  <div class="tools">
-    <input type="search" id="q" placeholder="ابحث بالمحافظة أو المركز أو القرية" aria-label="بحث">
-    <span class="meta" id="count"></span>
-  </div>
-  <div class="chips">%CHIPS%</div>
-
-  <main id="list"></main>
-
-  <footer class="site">
-    <div class="foot-inner">
-      <span class="who">Mohamed Shokr</span>
-      <a class="gh" href="https://github.com/mohamedshokr1">github.com/mohamedshokr1</a>
-    </div>
-    <p class="rights" dir="ltr">© 2026 Mohamed Shokr. All rights reserved.</p>
-  </footer>
-</div>
-<script id="convoy-data" type="application/json">%DATA%</script>
-<script>
-%JS%
-</script>
-</body>
-</html>
+    python3 site/build.py
 """
-html = html.replace("%CSS%", css).replace("%CHIPS%", "\n    ".join(chips))
-html = html.replace("%DATA%", json.dumps(doc, ensure_ascii=False)).replace("%JS%", js)
-out = HERE / "index.html"
-out.write_text(html, encoding="utf-8")
-dist = ROOT / "dist"
-dist.mkdir(exist_ok=True)
-(dist / "index.html").write_text(html, encoding="utf-8")
-print("بُني", out, "و", dist / "index.html", "|", len(html), "حرف |", doc["count"], "قافلة")
+import json
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEMPLATE = os.path.join(ROOT, "site", "index.html")
+DATA = os.path.join(ROOT, "data", "convoys.json")
+DIST = os.path.join(ROOT, "dist")
+
+MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+             "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def fmt_ar(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return "%d %s %d" % (d, MONTHS_AR[m - 1], y)
+
+
+def main():
+    doc = json.load(open(DATA, encoding="utf-8"))
+    html = open(TEMPLATE, encoding="utf-8").read()
+
+    if "const DATA={" in html:
+        sys.exit("✗ القالب فيه بيانات جوّه (const DATA). البيانات لازم تفضل في convoys.json.")
+    if "{{UPDATED}}" not in html:
+        sys.exit("✗ القالب مش فيه {{UPDATED}} — تاريخ آخر تحديث مش هيتكتب.")
+    if "convoys.json" not in html:
+        sys.exit("✗ القالب مش بيقرأ convoys.json.")
+
+    html = html.replace("{{UPDATED}}", fmt_ar(doc["generated_at"]))
+
+    os.makedirs(DIST, exist_ok=True)
+    with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    shutil.copyfile(DATA, os.path.join(DIST, "convoys.json"))
+
+    print("dist/index.html (%d بايت) + dist/convoys.json | %d قافلة | آخر تحديث %s"
+          % (len(html), doc["count"], fmt_ar(doc["generated_at"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
