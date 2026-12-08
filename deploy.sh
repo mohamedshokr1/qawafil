@@ -15,6 +15,7 @@ say() { printf '\n== %s\n' "$1"; }
 WR="npx --yes wrangler@3"
 auth_state() {
   local out
+  if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then echo connected; return; fi
   if out=$($WR whoami 2>&1) && ! printf '%s' "$out" | grep -qi 'not authenticated'; then
     echo connected
   else
@@ -68,6 +69,7 @@ if [ "$MODE" != "site" ]; then
 fi
 
 say "تم"
+echo "الريبو:   https://github.com/${GITHUB_OWNER:-mohamedshokr1}/${GITHUB_REPO:-qawafil}"
 echo "الصفحة:  https://${PROJECT}.pages.dev"
 echo "البوت:    https://${WORKER}.<account>.workers.dev"
 echo "لو البوت لسه بيرد بخطأ، تأكد إن الأسرار متسجلة:"
