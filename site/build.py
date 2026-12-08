@@ -44,6 +44,14 @@ def main():
         f.write(html)
     shutil.copyfile(DATA, os.path.join(DIST, "convoys.json"))
 
+    # خطوط محلية (مكتبة الشكل) — بتتقدّم من نفس المجلد
+    fonts_src = os.path.join(ROOT, "site", "fonts")
+    fonts_dst = os.path.join(DIST, "fonts")
+    os.makedirs(fonts_dst, exist_ok=True)
+    for name in sorted(os.listdir(fonts_src)):
+        if name.endswith(".woff2"):
+            shutil.copyfile(os.path.join(fonts_src, name), os.path.join(fonts_dst, name))
+
     print("dist/index.html (%d بايت) + dist/convoys.json | %d قافلة | آخر تحديث %s"
           % (len(html), doc["count"], fmt_ar(doc["generated_at"])))
     return 0
