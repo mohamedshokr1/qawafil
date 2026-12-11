@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10",
-  "count": 15,
+  "generated_at": "2026-12-11",
+  "count": 16,
   "governorates": [
     "الإسماعيلية",
     "البحيرة",
@@ -285,6 +285,45 @@
       ],
       "status": "upcoming",
       "id": "beheira-2026-12-13-زاويه-فريج"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": null,
+      "village": "زاوية فريج",
+      "facility": null,
+      "date_from": "2026-12-13",
+      "date_to": "2026-12-13",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "الأطفال",
+        "الجراحة",
+        "العظام",
+        "النساء والتوليد",
+        "الجلدية",
+        "الأسنان",
+        "تنظيم الأسرة"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [
+        "معمل",
+        "الطفيليات",
+        "الأشعة",
+        "السونار",
+        "التثقيف الصحي",
+        "صيدلية"
+      ],
+      "sources": [
+        {
+          "name": "جريدة البشاير",
+          "url": "https://elbashayer.com/%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A9-%D9%82%D8%A7%D9%81%D9%84%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D8%B2%D8%A7%D9%88%D9%8A%D8%A9-%D9%81%D8%B1%D9%8A%D8%AC/",
+          "published_at": "2026-12-11"
+        }
+      ],
+      "status": "upcoming",
+      "id": "beheira-2026-12-13-x"
     },
     {
       "governorate": "الإسماعيلية",
