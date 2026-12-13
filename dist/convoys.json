@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12",
+  "generated_at": "2026-12-13",
   "count": 16,
   "governorates": [
     "الإسماعيلية",
@@ -283,7 +283,7 @@
           "published_at": "2026-12-03"
         }
       ],
-      "status": "upcoming",
+      "status": "today",
       "id": "beheira-2026-12-13-زاويه-فريج"
     },
     {
@@ -322,7 +322,7 @@
           "published_at": "2026-12-11"
         }
       ],
-      "status": "upcoming",
+      "status": "today",
       "id": "beheira-2026-12-13-x"
     },
     {
