@@ -147,12 +147,28 @@ class QualityTests(unittest.TestCase):
 
 
 class BuildTests(unittest.TestCase):
-    def test_template_reads_external_json_and_has_no_inline_data(self):
+    def test_template_is_a_build_shell(self):
+        # القالب نفسه مفيهوش بيانات: البناء هو اللي بيحطها من data/convoys.json
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         html = open(os.path.join(root, "site", "index.html"), encoding="utf-8").read()
         self.assertNotIn("const DATA={", html)
-        self.assertIn('fetch("./convoys.json"', html)
-        self.assertIn("{{UPDATED}}", html)
+        for marker in ("/*DATA*/", "/*APP*/", "/*FONTS*/"):
+            self.assertEqual(html.count(marker), 1, marker)
+
+    def test_build_puts_data_and_update_date_in_the_page(self):
+        import subprocess
+        import sys
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        out = subprocess.run([sys.executable, os.path.join(root, "site", "build.py")],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        html = open(os.path.join(root, "dist", "index.html"), encoding="utf-8").read()
+        doc = json.load(open(os.path.join(root, "data", "convoys.json"), encoding="utf-8"))
+        self.assertIn("const DATA=", html)
+        self.assertNotIn("/*DATA*/", html)
+        self.assertIn(doc["convoys"][0]["id"], html)
+        self.assertIn("آخر تحديث", html)
+        self.assertIn(doc["generated_at"][:4], html)
 
     def test_committed_data_file_is_valid(self):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

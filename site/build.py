@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 """بناء مجلد النشر: dist/index.html + dist/convoys.json.
 
-الصفحة قالب ثابت، والبيانات ملف JSON منفصل بتقراه الصفحة عند الفتح.
-الشكل والألوان والفوتر ما بيتغيروش هنا خالص؛ التغيير الوحيد إن تاريخ
-«آخر تحديث» بيتكتب من تاريخ آخر تحديث للبيانات.
+الصفحة قالب واحد (site/index.html)، ووقت البناء بيتحط فيه:
+  - الخطوط   من site/fonts.css (base64 جوّه الملف، مفيش طلبات خارجية)
+  - الكود    من site/app.js
+  - البيانات من data/convoys.json  ← المصدر الوحيد للقوافل
+
+يعني تحديث البيانات اليومي بيعيد بناء نفس الصفحة بنفس الشكل ببيانات جديدة.
 
     python3 site/build.py
 """
@@ -14,6 +17,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, "site", "index.html")
+APP = os.path.join(ROOT, "site", "app.js")
+FONTS = os.path.join(ROOT, "site", "fonts.css")
 DATA = os.path.join(ROOT, "data", "convoys.json")
 DIST = os.path.join(ROOT, "dist")
 
@@ -28,32 +33,26 @@ def fmt_ar(iso):
 
 def main():
     doc = json.load(open(DATA, encoding="utf-8"))
+    convoys = doc.get("convoys") or []
+    if not convoys:
+        sys.exit("✗ مفيش قوافل في data/convoys.json — مش هنبني صفحة فاضية.")
+
     html = open(TEMPLATE, encoding="utf-8").read()
+    for marker, what in (("/*FONTS*/", "الخطوط"), ("/*DATA*/", "البيانات"), ("/*APP*/", "الكود")):
+        if html.count(marker) != 1:
+            sys.exit("✗ القالب مش فيه %s مرة واحدة — %s مش هيتحطوا." % (marker, what))
 
-    if "const DATA={" in html:
-        sys.exit("✗ القالب فيه بيانات جوّه (const DATA). البيانات لازم تفضل في convoys.json.")
-    if "{{UPDATED}}" not in html:
-        sys.exit("✗ القالب مش فيه {{UPDATED}} — تاريخ آخر تحديث مش هيتكتب.")
-    if "convoys.json" not in html:
-        sys.exit("✗ القالب مش بيقرأ convoys.json.")
-
-    html = html.replace("{{UPDATED}}", fmt_ar(doc["generated_at"]))
+    html = html.replace("/*FONTS*/", open(FONTS, encoding="utf-8").read())
+    html = html.replace("/*DATA*/", "const DATA=" + json.dumps(doc, ensure_ascii=False) + ";")
+    html = html.replace("/*APP*/", open(APP, encoding="utf-8").read())
 
     os.makedirs(DIST, exist_ok=True)
     with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     shutil.copyfile(DATA, os.path.join(DIST, "convoys.json"))
 
-    # خطوط محلية (مكتبة الشكل) — بتتقدّم من نفس المجلد
-    fonts_src = os.path.join(ROOT, "site", "fonts")
-    fonts_dst = os.path.join(DIST, "fonts")
-    os.makedirs(fonts_dst, exist_ok=True)
-    for name in sorted(os.listdir(fonts_src)):
-        if name.endswith(".woff2"):
-            shutil.copyfile(os.path.join(fonts_src, name), os.path.join(fonts_dst, name))
-
     print("dist/index.html (%d بايت) + dist/convoys.json | %d قافلة | آخر تحديث %s"
-          % (len(html), doc["count"], fmt_ar(doc["generated_at"])))
+          % (len(html), len(convoys), fmt_ar(doc["generated_at"])))
     return 0
 
 
