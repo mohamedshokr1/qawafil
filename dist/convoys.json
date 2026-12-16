@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14",
-  "count": 16,
+  "generated_at": "2026-12-16",
+  "count": 17,
   "governorates": [
     "الإسماعيلية",
     "البحيرة",
@@ -283,7 +283,7 @@
           "published_at": "2026-12-03"
         }
       ],
-      "status": "today",
+      "status": "past",
       "id": "beheira-2026-12-13-زاويه-فريج"
     },
     {
@@ -358,7 +358,7 @@
           "published_at": "2026-12-04"
         }
       ],
-      "status": "today",
+      "status": "past",
       "id": "ismailia-2026-12-14-التل-الكبير"
     },
     {
@@ -399,8 +399,44 @@
           "published_at": "2026-12-03"
         }
       ],
-      "status": "upcoming",
+      "status": "today",
       "id": "beheira-2026-12-15-ايتاي-البارود"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": "إيتاي البارود",
+      "village": "ششت الأنعام",
+      "facility": null,
+      "date_from": "2026-12-16",
+      "date_to": "2026-12-16",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "الأطفال",
+        "القلب",
+        "الجراحة",
+        "النساء",
+        "العظام",
+        "الأسنان"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [
+        "معمل",
+        "السونار",
+        "الأشعة",
+        "الطفيليات"
+      ],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7218688",
+          "published_at": "2026-12-15"
+        }
+      ],
+      "status": "today",
+      "id": "beheira-2026-12-16-ايتاي-البارود-اليو"
     },
     {
       "governorate": "البحيرة",
