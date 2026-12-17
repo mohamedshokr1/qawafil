@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-17",
   "count": 17,
   "governorates": [
     "الإسماعيلية",
@@ -399,7 +399,7 @@
           "published_at": "2026-12-03"
         }
       ],
-      "status": "today",
+      "status": "past",
       "id": "beheira-2026-12-15-ايتاي-البارود"
     },
     {
@@ -435,7 +435,7 @@
           "published_at": "2026-12-15"
         }
       ],
-      "status": "today",
+      "status": "past",
       "id": "beheira-2026-12-16-ايتاي-البارود-اليو"
     },
     {
