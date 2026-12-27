@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26",
-  "count": 21,
+  "generated_at": "2026-12-27",
+  "count": 22,
   "governorates": [
     "الإسماعيلية",
     "البحيرة",
@@ -692,6 +692,37 @@
       ],
       "status": "past",
       "id": "beheira-2026-12-25-ايتاي-البارود-اليو"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": null,
+      "village": "زهرة",
+      "facility": null,
+      "date_from": "2026-12-27",
+      "date_to": "2026-12-28",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "القلب",
+        "الأطفال",
+        "الجراحة",
+        "العظام",
+        "النساء والتوليد",
+        "الأسنان"
+      ],
+      "place_from_context": false,
+      "specialties_note": null,
+      "place_note": null,
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7233308",
+          "published_at": "2026-12-27"
+        }
+      ],
+      "status": "today",
+      "id": "beheira-2026-12-27-x"
     },
     {
       "governorate": "الإسماعيلية",
