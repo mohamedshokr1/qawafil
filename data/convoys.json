@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28",
-  "count": 24,
+  "generated_at": "2026-12-29",
+  "count": 26,
   "governorates": [
     "الإسماعيلية",
     "البحيرة",
@@ -721,7 +721,7 @@
           "published_at": "2026-12-27"
         }
       ],
-      "status": "today",
+      "status": "past",
       "id": "beheira-2026-12-27-x"
     },
     {
@@ -829,7 +829,7 @@
           "published_at": "2026-12-27"
         }
       ],
-      "status": "today",
+      "status": "past",
       "id": "beheira-2026-12-28-x"
     },
     {
@@ -865,8 +865,75 @@
           "published_at": "2026-12-15"
         }
       ],
-      "status": "today",
+      "status": "past",
       "id": "beheira-2026-12-28-ايتاي-البارود-اليو"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": null,
+      "village": "زهرة",
+      "facility": null,
+      "date_from": "2026-12-29",
+      "date_to": "2026-12-29",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "القلب",
+        "الأطفال",
+        "الجراحة",
+        "العظام",
+        "النساء والتوليد",
+        "الأسنان"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7233308",
+          "published_at": "2026-12-27"
+        }
+      ],
+      "status": "today",
+      "id": "beheira-2026-12-29-x"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": "إيتاي البارود",
+      "village": "ششت الأنعام",
+      "facility": null,
+      "date_from": "2026-12-29",
+      "date_to": "2026-12-29",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "الأطفال",
+        "القلب",
+        "الجراحة",
+        "النساء",
+        "العظام",
+        "الأسنان"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [
+        "معمل",
+        "السونار",
+        "الأشعة",
+        "الطفيليات"
+      ],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7218688",
+          "published_at": "2026-12-15"
+        }
+      ],
+      "status": "today",
+      "id": "beheira-2026-12-29-ايتاي-البارود-اليو"
     }
   ]
 }
