@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01",
-  "count": 26,
+  "generated_at": "2027-01-02",
+  "count": 27,
   "governorates": [
     "الإسماعيلية",
     "البحيرة",
@@ -935,6 +935,44 @@
       ],
       "status": "past",
       "id": "beheira-2026-12-29-ايتاي-البارود-اليو"
+    },
+    {
+      "governorate": "البحيرة",
+      "markaz": "إيتاي البارود",
+      "village": "ششت الأنعام",
+      "facility": null,
+      "date_from": "2027-01-02",
+      "date_to": "2027-01-02",
+      "date_status": "confirmed",
+      "specialties": [
+        "الباطنة",
+        "الأطفال",
+        "القلب",
+        "الجراحة",
+        "النساء",
+        "العظام",
+        "الأسنان",
+        "التغذية",
+        "الجهاز الهضمي"
+      ],
+      "place_from_context": true,
+      "specialties_note": null,
+      "place_note": "المكان مذكور في جملة سابقة للتاريخ",
+      "services": [
+        "معمل",
+        "السونار",
+        "الأشعة",
+        "الطفيليات"
+      ],
+      "sources": [
+        {
+          "name": "صدى البلد",
+          "url": "https://www.elbalad.news/7218688",
+          "published_at": "2026-12-15"
+        }
+      ],
+      "status": "today",
+      "id": "beheira-2027-01-02-ايتاي-البارود-اليو"
     }
   ]
 }
